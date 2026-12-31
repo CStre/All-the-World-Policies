@@ -1,0 +1,65 @@
+{
+	"tab": "Game",
+	"title": "Take on the world.",
+	"text": "All the World is a strategy game for the Mac, on one living map of the Earth.",
+	"image": {
+		"file": "icon.webp",
+		"alt": "The icon of the game: a toy Earth with clouds"
+	},
+	"sections": [
+		{
+			"cards": [
+				{
+					"title": "One living map",
+					"text": "Zoom from the whole globe down to single streets.",
+					"width": "two thirds",
+					"image": {
+						"file": "paris.webp",
+						"alt": "Paris at sunset in the game, with the Eiffel Tower"
+					}
+				},
+				{
+					"title": "Lead any country",
+					"text": "More than 160 real countries are on the map. Any of them can be yours, and any can be a friend or a rival.",
+					"width": "third",
+					"color": "yellow",
+					"icon": "flag.svg"
+				},
+				{
+					"title": "Conquer or convince",
+					"text": "Countries form alliances, make peace, write to you, and remember what you did.",
+					"width": "third",
+					"color": "blue",
+					"icon": "speech.svg"
+				},
+				{
+					"title": "By land and by sea",
+					"text": "Ships sail from port to port, through the real straits.",
+					"width": "two thirds",
+					"image": {
+						"file": "istanbul.webp",
+						"alt": "Istanbul in the game, with ships on a sunlit sea"
+					}
+				},
+				{
+					"title": "Seasons pass",
+					"text": "Forests turn red, snow falls, and cities light up at night.",
+					"width": "half",
+					"image": {
+						"file": "golden_gate.webp",
+						"alt": "San Francisco in the game, with the Golden Gate Bridge among autumn trees"
+					}
+				},
+				{
+					"title": "Build your own world",
+					"text": "Decide who holds what and who is friends with whom, then play in it.",
+					"width": "half",
+					"image": {
+						"file": "rio.webp",
+						"alt": "Rio de Janeiro in the game at sunset"
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,85 @@
+{
+	"tab": "Privacy",
+	"title": "Your world stays yours.",
+	"text": "The game collects no data about you. There is no account, no ads and no tracking.",
+	"sections": [
+		{
+			"cards": [
+				{
+					"title": "It stays on your Mac",
+					"text": "Your matches, worlds, settings and achievements are saved on your Mac. None of them are sent to us.",
+					"width": "third",
+					"icon": "laptop.svg"
+				},
+				{
+					"title": "It plays offline",
+					"text": "You don’t need an internet connection to play. Only Apple’s Game Center uses one, if you’re signed in there.",
+					"width": "third",
+					"icon": "offline.svg"
+				},
+				{
+					"title": "You decide what to share",
+					"text": "If the game closes unexpectedly, it writes a report on your Mac. We only see it if you send it to us.",
+					"width": "third",
+					"wide_on_tablets": true,
+					"icon": "shield.svg"
+				}
+			]
+		},
+		{
+			"title": "Privacy policy",
+			"note": "For the game All the World and this website. Last updated on December 31, 2026.",
+			"cards": [
+				{
+					"title": "Who we are",
+					"text": "All the World is made by Collin Streitman. For any question about privacy, [write to us](#write).",
+					"width": "half"
+				},
+				{
+					"title": "What the game collects",
+					"text": "Nothing. The game sends no data to us. It has no analytics, no advertising and no code that follows you across apps or websites. That is true for everyone who plays, children included.",
+					"width": "half"
+				},
+				{
+					"title": "What is saved on your Mac",
+					"text": "Your matches, the worlds you build, your settings, your achievements, and technical logs. They stay there until you delete them. You can delete matches and worlds in the game.",
+					"width": "half"
+				},
+				{
+					"title": "Crash reports",
+					"text": "A report holds the build number, details about your system, what the game was doing, and errors. The game takes the path of your home folder out of it, because that often holds your name. Nothing is sent by itself. You can copy the report and send it to us if you want help.",
+					"width": "half"
+				},
+				{
+					"title": "When you write to us",
+					"text": [
+						"The contact form on this website sends us your email address, your subject and your message. We use them only to answer you and to improve the game. We never sell them or use them for advertising.",
+						"The service [Web3Forms](https://web3forms.com/privacy) passes your message on to our mailbox. It also records your IP address, your browser, the time, and the page you wrote from, to deliver messages and stop spam. We have it delete messages after seven days. We delete them from our mailbox when they’re no longer needed to help you.",
+						"You can write to us at any time to see, correct or delete what we have about you."
+					],
+					"width": "full"
+				},
+				{
+					"title": "Game Center",
+					"text": "The App Store version works with Apple’s Game Center. If you’re signed in there, the game tells Apple which achievements you’ve earned and your results for the leaderboards. If you’re not signed in, your results stay on your Mac, and go to Game Center only if you sign in later. Depending on your Game Center settings, other players may see them under your Game Center name. You can sign out or change who sees your profile in your Mac’s settings. [Apple’s notice about Game Center](https://www.apple.com/legal/privacy/data/en/game-center/) says how Apple handles this data.",
+					"width": "full"
+				},
+				{
+					"title": "When you buy the game",
+					"text": "If you buy the game on the App Store, Apple handles the purchase, and we never see your payment details. Apple gives us sales figures. If you’ve chosen to share analytics with app developers on your Mac, Apple may also give us crash reports and usage figures that don’t name you. [Apple’s privacy policy](https://www.apple.com/legal/privacy/) covers this.",
+					"width": "half"
+				},
+				{
+					"title": "This website",
+					"text": "It has no cookies and no analytics, and loads nothing from other websites. It is hosted by GitHub, which records the IP addresses of visitors for security, as [GitHub’s privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) says.",
+					"width": "half"
+				},
+				{
+					"title": "Changes",
+					"text": "If the game or this website ever handles data differently, we’ll change this page first, along with the date at the top.",
+					"width": "full"
+				}
+			]
+		}
+	]
+}

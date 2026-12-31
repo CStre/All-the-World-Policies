@@ -1,0 +1,63 @@
+{
+	"tab": "Support",
+	"title": "How can we help?",
+	"text": "Most answers are below. If yours isn’t, write to us.",
+	"button": "Contact us",
+	"sections": [
+		{
+			"cards": [
+				{
+					"width": "full",
+					"questions": [
+						{
+							"question": "What does my Mac need?",
+							"answer": "macOS 13 or later, on a Mac with Apple silicon or an Intel processor."
+						},
+						{
+							"question": "How do I learn the game?",
+							"answer": "Choose Tutorial on the title screen. It teaches the game in ten rounds. The guide in the menu has a chapter for every topic."
+						},
+						{
+							"question": "How do I save a match?",
+							"answer": "Matches save themselves at the start of your turns. You can also save as often as you like from the menu. Choose Load game on the title screen to go on."
+						},
+						{
+							"question": "The game runs slowly. What can I do?",
+							"answer": "Open Settings and choose a lower level under Graphics. Lower is smoother on older Macs."
+						},
+						{
+							"question": "How do I change the language?",
+							"answer": "Open Settings and choose Language. The game speaks 15 languages, and follows the language of your Mac until you pick one."
+						},
+						{
+							"question": "The game closed unexpectedly",
+							"answer": "Open it again. It shows a message with a button named Copy report. Choose Contact us here, paste the report into your message, and tell us what you were doing. Nothing is sent by itself."
+						},
+						{
+							"question": "How do I get a refund?",
+							"answer": "Apple handles all purchases on the App Store. You can ask for a refund at [reportaproblem.apple.com](https://reportaproblem.apple.com)."
+						}
+					]
+				},
+				{
+					"title": "Name your build",
+					"text": "The build number is in the corner of the title screen. Click it to copy it, and paste it into your message.",
+					"width": "half"
+				},
+				{
+					"title": "Tell us what happened",
+					"text": "What you did, what you expected, and what the game did instead. The more exact, the faster we can fix it.",
+					"width": "half"
+				},
+				{
+					"title": "Still stuck?",
+					"text": "Send us a message, and we’ll answer by email.",
+					"width": "full",
+					"color": "blue",
+					"centered": true,
+					"button": "Contact us"
+				}
+			]
+		}
+	]
+}

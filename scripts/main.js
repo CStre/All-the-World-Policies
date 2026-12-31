@@ -1,0 +1,30 @@
+// Builds the whole website from the files in data/. site.json lists the pages, and each has a file in data/pages/.
+import {element} from './element.js';
+import {buildHeader, buildFooter} from './header.js';
+import {buildPage} from './page.js';
+import {buildContact} from './contact.js';
+import {watchCards, watchPhotos} from './motion.js';
+import {followAddress} from './address.js';
+
+const read = async file => {
+	const reply = await fetch(`data/${file}.json`, {cache: 'no-cache'});
+	if (!reply.ok) throw new Error(`data/${file}.json: ${reply.status}`);
+	return reply.json();
+};
+
+try {
+	const [site, contact] = await Promise.all([read('site'), read('contact')]);
+	const pages = await Promise.all(site.pages.map(async id => ({id, ...await read(`pages/${id}`)})));
+	document.body.append(
+		element('a', {class: 'skip', href: '#main'}, 'Skip to the text'),
+		buildHeader(site, pages),
+		element('main', {id: 'main', tabindex: -1}, pages.map(buildPage)),
+		buildFooter(site),
+		buildContact(contact));
+	watchCards();
+	watchPhotos();
+	followAddress(site, pages);
+} catch (error) {
+	console.error(error);
+	document.body.replaceChildren(element('p', {class: 'notice'}, 'This page didn’t load. Please try again in a moment.'));
+}

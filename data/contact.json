@@ -1,0 +1,15 @@
+{
+	"service": "https://api.web3forms.com/submit",
+	"access_key": "ed9c9f1b-f6fc-4f2e-bbf3-2aa37e6ba3c5",
+	"from_name": "All the World website",
+	"title": "Contact us",
+	"email": "Your email",
+	"subject": "Subject",
+	"message": "Message",
+	"send": "Send",
+	"close": "Close",
+	"note": "We use your address only to answer you. Web3Forms delivers the message. [Privacy policy](#privacy)",
+	"sending": "Sending…",
+	"sent": "Thank you! Your message is on its way. We’ll answer by email.",
+	"failed": "That didn’t work, and your message is still here. Please check your connection and try again."
+}

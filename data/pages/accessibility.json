@@ -1,0 +1,101 @@
+{
+	"tab": "Accessibility",
+	"title": "A world for everyone.",
+	"text": "We want as many people as possible to be able to play.",
+	"sections": [
+		{
+			"cards": [
+				{
+					"title": "Play with the keyboard alone",
+					"text": "Everything can be done without a mouse. All keys are listed in Settings, under Controls.",
+					"width": "half",
+					"color": "blue",
+					"keys": [
+						"W",
+						"A",
+						"S",
+						"D",
+						"Space",
+						"N",
+						"V"
+					]
+				},
+				{
+					"title": "15 languages",
+					"text": "Change the language at any time in Settings.",
+					"width": "half",
+					"languages": [
+						{
+							"code": "en",
+							"name": "English"
+						},
+						{
+							"code": "zh",
+							"name": "简体中文"
+						},
+						{
+							"code": "hi",
+							"name": "हिन्दी"
+						},
+						{
+							"code": "es",
+							"name": "Español"
+						},
+						{
+							"code": "fr",
+							"name": "Français"
+						},
+						{
+							"code": "ar",
+							"name": "العربية"
+						},
+						{
+							"code": "bn",
+							"name": "বাংলা"
+						},
+						{
+							"code": "pt",
+							"name": "Português"
+						},
+						{
+							"code": "ru",
+							"name": "Русский"
+						},
+						{
+							"code": "ur",
+							"name": "اردو"
+						},
+						{
+							"code": "id",
+							"name": "Bahasa Indonesia"
+						},
+						{
+							"code": "de",
+							"name": "Deutsch"
+						},
+						{
+							"code": "ja",
+							"name": "日本語"
+						},
+						{
+							"code": "ko",
+							"name": "한국어"
+						},
+						{
+							"code": "tr",
+							"name": "Türkçe"
+						}
+					]
+				},
+				{
+					"title": "Tell us what you need",
+					"text": "If something keeps you from playing, we want to know.",
+					"width": "full",
+					"color": "yellow",
+					"centered": true,
+					"button": "Contact us"
+				}
+			]
+		}
+	]
+}

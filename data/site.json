@@ -1,0 +1,12 @@
+{
+	"name": "All the World",
+	"icon": "icon.webp",
+	"pages": [
+		"game",
+		"privacy",
+		"support",
+		"accessibility",
+		"copyright"
+	],
+	"footer": "© 2026 Collin Streitman"
+}

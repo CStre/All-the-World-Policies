@@ -1,0 +1,80 @@
+{
+	"tab": "Copyright",
+	"title": "Made with care, and with thanks.",
+	"text": "Who owns All the World, and whose work helped to make it.",
+	"sections": [
+		{
+			"cards": [
+				{
+					"title": "© 2026 Collin Streitman",
+					"text": "All the World, with its name, icon, pictures, texts, music and code, belongs to Collin Streitman, except for the work of others named on this page. All rights reserved.",
+					"width": "full",
+					"color": "blue",
+					"centered": true
+				}
+			]
+		},
+		{
+			"title": "Credits and licenses",
+			"note": "The full text of every license is in the game: open Settings, then Credits, then All licenses. Last updated on December 31, 2026.",
+			"cards": [
+				{
+					"title": "The map",
+					"text": [
+						"Countries, cities, ports, rivers, lakes and land cover are made with [Natural Earth](https://www.naturalearthdata.com), free vector and raster map data.",
+						"The mountains come from GMTED2010, courtesy of the U.S. Geological Survey, made with the National Geospatial-Intelligence Agency. The floor of the sea comes from ETOPO1, by the U.S. National Oceanic and Atmospheric Administration. Terrain Tiles by Mapzen and Tilezen Joerd bring the heights together.",
+						"The game includes material produced by the U.S. Government, which is not subject to copyright protection within the United States. Not to be used for navigation."
+					],
+					"width": "full"
+				},
+				{
+					"title": "The engine",
+					"text": "The game is made with [Godot Engine](https://godotengine.org/license/), by Juan Linietsky, Ariel Manzur and the Godot community, under the MIT License.",
+					"width": "half"
+				},
+				{
+					"title": "Flags",
+					"text": "[flag-icons](https://github.com/lipis/flag-icons), © 2013 Panayiotis Lipiridis, MIT License. us-state-flags, by Foxsense Innovations, ISC License.",
+					"width": "half"
+				},
+				{
+					"title": "Lettering",
+					"text": "Fredoka, Nunito, Pacifico, Baloo 2, Noto Sans SC, M PLUS Rounded 1c and Jua, by the Project Authors of each typeface, under the [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/). This website uses Fredoka and Nunito.",
+					"width": "half"
+				},
+				{
+					"title": "Languages",
+					"text": "Names of countries in other languages come from Unicode CLDR, © 2001–2026 Unicode, Inc., under the [Unicode License](https://www.unicode.org/license.txt).",
+					"width": "half"
+				},
+				{
+					"title": "Music and sounds",
+					"text": [
+						"They were made for the game from recordings that their makers gave to the public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)), and from one more recording, which was cut and mixed: [plane.wav](https://freesound.org/s/36929/) by UncleSigmund, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+						"Instruments: Versilian Studios, FreePats, SFZ Instruments and XSXB Band, with a guzheng recorded by Pufermufin. Sound effects: Kenney, rubberduck, Team Forbidden, Ben Burnes, garsipal, Joseph Sardin and Le tiroir du fond, collected by lavender.pet and the Free SFX Library."
+					],
+					"width": "full"
+				},
+				{
+					"width": "full",
+					"questions": [
+						{
+							"question": "Everyone who recorded for Freesound",
+							"answer": "1888software, AlaskaRobotics, AlienXXX, AntumDeluge, Anya_Media, bashrambali, boedie, bruno.auzet, BurghRecords, Carlvus, chrscrwfrd18, conleec, craigsmith, DBlover, dbspin, dhallcomposer, dsebeste, euroblues, Falcet, fastson, felix.blume, Franki-01234, genghisattenborough, goochiano, gorkylmz1, i_luv_soundz, IceVFX, ilm0player, INNORECORDS, innov8_Music, itinerantmonk108, itsmrjack, J.Zazvurek, JarredGibb, Joker313, kerouac21, kijjaz, klangfabrik, kvgarlic, m1a2t3z4, mffm, Mikova Adela, Mxsmanic, ngruber, Nice_Audio, nigelcoop, nonamethefish, pillonoise, Proxima4, qubodup, ReadeOnly, RebekahDay, richwise, SecureSubset, Sheyvan, SieuAmThanh, soundmary, soundrecorder7, UncleSigmund, vhlam, Vrymaa, Willheimova Sara, YannSauvin and zachrau. Thank you all!"
+						}
+					]
+				},
+				{
+					"title": "Names of others",
+					"text": "Names of organizations and products are here to thank them or to say what the game works with. They belong to their owners. None of them sponsors or endorses the game.",
+					"width": "half"
+				},
+				{
+					"title": "Is something of yours missing?",
+					"text": "If you made something in the game and it isn’t credited as it should be, please [write to us](#write), and we’ll put it right.",
+					"width": "half"
+				}
+			]
+		}
+	]
+}
