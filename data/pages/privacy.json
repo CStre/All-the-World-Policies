@@ -54,7 +54,7 @@
 					"title": "When you write to us",
 					"text": [
 						"The contact form on this website sends us your email address, your subject and your message. We use them only to answer you and to improve the game. We never sell them or use them for advertising.",
-						"The service [Web3Forms](https://web3forms.com/privacy) passes your message on to our mailbox. It also records your IP address, your browser, the time, and the page you wrote from, to deliver messages and stop spam. We have it delete messages after seven days. We delete them from our mailbox when they’re no longer needed to help you."
+						"The service [Web3Forms](https://web3forms.com/privacy) passes your message on to our mailbox. It also records your IP address, your browser, the time, and the page you wrote from, to deliver messages and stop spam. Web3Forms keeps messages for a limited time and then deletes them by itself: after three years at most, or sooner if we set it so. Messages it takes for spam expire after 30 days. The deletion itself may take a few more days. We delete messages from our mailbox when they’re no longer needed to help you. If you ask us to delete yours, we delete it in both places."
 					],
 					"width": "full"
 				},
