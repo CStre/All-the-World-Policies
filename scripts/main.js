@@ -3,7 +3,7 @@ import {element} from './element.js';
 import {buildHeader, buildFooter} from './header.js';
 import {buildPage} from './page.js';
 import {buildContact} from './contact.js';
-import {watchCards, watchPhotos} from './motion.js';
+import {watchArrivals, watchScenes} from './motion.js';
 import {followAddress} from './address.js';
 
 const read = async file => {
@@ -19,10 +19,10 @@ try {
 		element('a', {class: 'skip', href: '#main'}, 'Skip to the text'),
 		buildHeader(site, pages),
 		element('main', {id: 'main', tabindex: -1}, pages.map(buildPage)),
-		buildFooter(site),
+		buildFooter(site, pages),
 		buildContact(contact));
-	watchCards();
-	watchPhotos();
+	watchArrivals();
+	watchScenes();
 	followAddress(site, pages);
 } catch (error) {
 	console.error(error);

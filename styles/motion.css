@@ -1,35 +1,10 @@
-@keyframes float {
-	50% {
-		transform: translateY(-10px) rotate(1.5deg);
-	}
-}
+.arrives { transition: opacity .8s ease var(--late, 0s), transform .9s cubic-bezier(.2, .8, .3, 1) var(--late, 0s); }
+.wait { opacity: 0; transform: translateY(36px); }
 
-.wait {
-	opacity: 0;
-	transform: translateY(44px) scale(.97);
+@media (prefers-reduced-motion: reduce) {
+	*, *::backdrop { animation: none !important; transition: none !important; }
 }
-
-.come {
-	transition: opacity .7s ease var(--late,0s),transform .8s cubic-bezier(.2,.9,.3,1.15) var(--late,0s);
-}
-
-@media(prefers-reduced-motion:reduce) {
-	*,*::backdrop {
-		animation: none!important;
-		transition: none!important;
-	}
-	.wait {
-		opacity: 1;
-		transform: none;
-	}
-}
-
 @media print {
-	header {
-		position: static;
-	}
-	.wait {
-		opacity: 1;
-		transform: none;
-	}
+	header { position: static; }
+	.wait { opacity: 1; transform: none; }
 }

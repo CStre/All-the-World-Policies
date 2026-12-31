@@ -54,8 +54,7 @@
 					"title": "When you write to us",
 					"text": [
 						"The contact form on this website sends us your email address, your subject and your message. We use them only to answer you and to improve the game. We never sell them or use them for advertising.",
-						"The service [Web3Forms](https://web3forms.com/privacy) passes your message on to our mailbox. It also records your IP address, your browser, the time, and the page you wrote from, to deliver messages and stop spam. We have it delete messages after seven days. We delete them from our mailbox when they’re no longer needed to help you.",
-						"You can write to us at any time to see, correct or delete what we have about you."
+						"The service [Web3Forms](https://web3forms.com/privacy) passes your message on to our mailbox. It also records your IP address, your browser, the time, and the page you wrote from, to deliver messages and stop spam. We have it delete messages after seven days. We delete them from our mailbox when they’re no longer needed to help you."
 					],
 					"width": "full"
 				},
@@ -73,6 +72,23 @@
 					"title": "This website",
 					"text": "It has no cookies and no analytics, and loads nothing from other websites. It is hosted by GitHub, which records the IP addresses of visitors for security, as [GitHub’s privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) says.",
 					"width": "half"
+				},
+				{
+					"title": "Who else handles data",
+					"text": [
+						"We share your data with nobody for their own use, and we never sell it. The services named on this page only get what they need: Apple for Game Center and purchases, Web3Forms and the provider of our mailbox for messages you send us, and GitHub for this website.",
+						"Any service that handles your data for us must protect it at least as well as this policy and Apple’s rules for apps ask. If one doesn’t, we stop using it."
+					],
+					"width": "full"
+				},
+				{
+					"title": "Your choices",
+					"text": [
+						"Game Center: sign out in your Mac’s settings at any time, and the game stops sending results there. Results that Apple already has can be managed with Apple.",
+						"Messages: [write to us](#write) to see or correct what you sent us, to have it deleted, or to take back your permission to use it. We delete it once you ask, and answer within 30 days. It costs nothing.",
+						"On your Mac: delete matches and worlds in the game whenever you like."
+					],
+					"width": "full"
 				},
 				{
 					"title": "Changes",

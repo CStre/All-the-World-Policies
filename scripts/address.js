@@ -1,6 +1,6 @@
 // Shows the page that the address asks for, such as #privacy, and the first one otherwise.
 import {closeContact} from './contact.js';
-import {movePhotos} from './motion.js';
+import {moveScenes} from './motion.js';
 
 export const followAddress = (site, pages) => {
 	const show = () => {
@@ -15,8 +15,9 @@ export const followAddress = (site, pages) => {
 			tab.hash === `#${page.id}` ? tab.setAttribute('aria-current', 'page') : tab.removeAttribute('aria-current');
 		document.title = page === pages[0] ? site.name : `${page.tab} – ${site.name}`;
 		scrollTo({top: 0, behavior: 'instant'});
-		movePhotos();
+		moveScenes();
 	};
-	addEventListener('hashchange', show);
+	// Screen readers go on reading at the top of the new page.
+	addEventListener('hashchange', () => { show(); document.querySelector('main').focus({preventScroll: true}); });
 	show();
 };

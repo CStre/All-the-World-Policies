@@ -18,7 +18,7 @@ export const words = text => text.split(/(\[[^\]]+\]\([^)]+\))/).map(part => {
 /** One paragraph, or several if the data has a list of texts. */
 export const paragraphs = texts => [texts ?? []].flat().map(text => element('p', {}, words(text)));
 
-export const picture = image => image && element('img', {src: `images/${image.file}`, alt: image.alt});
+export const picture = image => image && element('img', {src: `images/${image.file}`, alt: image.alt, loading: image.now ? undefined : 'lazy'});
 
 /** A button that opens the contact form. */
 export const writeButton = text => text && element('button', {class: 'button', type: 'button', 'data-write': ''}, text);
