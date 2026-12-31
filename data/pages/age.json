@@ -1,0 +1,107 @@
+{
+	"tab": "Parents",
+	"title": "Is it right for your child?",
+	"text": "What All the World shows, what it leaves out, and what you can turn off.",
+	"sections": [
+		{
+			"cards": [
+				{
+					"title": "Rated 13+",
+					"text": "That is the rating in most countries on the App Store. A few use their own scale, so you may see another number there. The rating comes from the battles and the theme of war.",
+					"width": "full",
+					"color": "blue",
+					"centered": true
+				}
+			]
+		},
+		{
+			"title": "What it shows",
+			"note": "All the World is a strategy game, like a board game on a map of the Earth. Last updated on December 31, 2026.",
+			"cards": [
+				{
+					"title": "Toy-like battles",
+					"text": "Small, rounded soldiers, tanks, ships and planes fight seen from above. There are shots, rockets, bombs, explosions and smoke, also over cities. Figures that lose vanish in a puff of smoke. There is no blood, and nobody is shown hurt or suffering.",
+					"width": "half"
+				},
+				{
+					"title": "Real countries at war",
+					"text": "Any country can attack any other, or make friends with it. The game takes no side in real conflicts. For some families, seeing their own country lose can still be hard.",
+					"width": "half"
+				},
+				{
+					"title": "Letters from other countries",
+					"text": "In Diplomatic matches, countries write to the player. Some letters are kind, and some threaten war. All of them were written for the game. No real person is behind them.",
+					"width": "half"
+				},
+				{
+					"title": "Losing",
+					"text": "A match can be lost, and the player can start again right away. Nothing pushes them to come back: no daily rewards and no timers.",
+					"width": "half"
+				}
+			]
+		},
+		{
+			"title": "What it leaves out",
+			"cards": [
+				{
+					"title": "No strangers",
+					"text": "There are no online matches and no chat. The other sides are played by the computer.",
+					"width": "third",
+					"icon": "speech.svg"
+				},
+				{
+					"title": "Nothing to buy",
+					"text": "One purchase, and that’s it. There are no in-app purchases, no loot boxes and no ads.",
+					"width": "third",
+					"icon": "shield.svg"
+				},
+				{
+					"title": "No data about your child",
+					"text": "No account and no tracking. The [privacy policy](#privacy) tells you more.",
+					"width": "third",
+					"wide_on_tablets": true,
+					"icon": "laptop.svg"
+				},
+				{
+					"title": "Also not in the game",
+					"text": "Swearing, sexual content, alcohol, tobacco, drugs, gambling and horror.",
+					"width": "full",
+					"centered": true
+				}
+			]
+		},
+		{
+			"title": "What you can set",
+			"cards": [
+				{
+					"title": "Turn off the battle scenes",
+					"text": "Open Settings and set Attack animations to Off. Attacks are then decided without the scenes of the fighting, and only the result shows.",
+					"width": "half",
+					"color": "yellow"
+				},
+				{
+					"title": "Set limits on the Mac",
+					"text": "Screen Time in System Settings can limit how long your child plays, and which age ratings are allowed.",
+					"width": "half"
+				},
+				{
+					"title": "Game Center",
+					"text": "If your child is signed in to Apple’s Game Center, the game sends their achievements and leaderboard results there. Other players may see them, and friends can set each other challenges. Game Center belongs to Apple and has settings of its own: in Screen Time, you can limit friends, messages and multiplayer. Without signing in, the game plays the same.",
+					"width": "full"
+				}
+			]
+		},
+		{
+			"cards": [
+				{
+					"title": "Still not sure?",
+					"text": "Ask us anything about the game, and we’ll answer by email.",
+					"width": "full",
+					"color": "blue",
+					"centered": true,
+					"button": "Contact us"
+				}
+			]
+		}
+	]
+}
