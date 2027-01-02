@@ -19,7 +19,7 @@ GitHub Pages serves the branch `main` as it is. `.nojekyll` keeps it from changi
 2. Test it, and show it to the owner if it's more than a text.
 3. Merge it into `main` and push. A minute or two later it's live. Reload with an empty cache, because browsers keep files for ten minutes.
 
-**To go back:** `git revert` the commit on `main` and push. The look before the flights has the tag `before-flights`, so `git checkout before-flights -- . ` on a branch brings that state back.
+**To go back:** `git revert` the commit on `main` and push. The look before the flights is commit `34a8d17`: `git checkout 34a8d17 -- .` brings its files back.
 
 ## Good to know
 - GitHub allows 100 MB for a file and about 1 GB for a website. Every new recording stays in the history, about 30 MB each time. So record when the game has visibly changed, not for every version.
