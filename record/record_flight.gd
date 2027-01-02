@@ -45,6 +45,7 @@ func _open(main: Node, _what: String) -> void:
 	main.ui.visible = _flight.get("interface", false)
 	main.map.labels.visible = _flight.get("names", false)
 	main.map.markers.visible = _flight.get("names", false)
+	main.map.landscape.planes.visible = _flight.get("planes", true)
 
 
 func _look(_camera: Node) -> void:

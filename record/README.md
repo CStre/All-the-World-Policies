@@ -24,6 +24,7 @@ Each entry in `flights.json` has:
 | `season` | the same for the season: 0 is spring, 1 summer, 2 autumn, 3 winter. Without it, the land looks as it does all year |
 | `sky`, `clouds`, `shower`, `lights` | the same for how much of the clouds is seen, how cloudy it is, rain or snow, and northern lights |
 | `names` | `true` shows the names of countries and the numbers of troops |
+| `planes` | `false` leaves out planes, balloons and airships, which can fly right through the picture |
 | `interface`, `click` | shows the game's own bars and boxes, and the country that is clicked |
 | `home`, `empires` | the player's country, and who holds which countries, by their codes of three letters |
 | `stills` | the moments, from 0 to 1, that also become pictures. Two for most flights: the first and the last. In a `flight` section, one for each of its `stops`, in their order |
@@ -36,7 +37,7 @@ Then use it on the page, see [docs/content.md](../docs/content.md).
 | --- | --- |
 | `GODOT`, `FFMPEG` | where the programs are |
 | `BIG`, `TALL` | the window for the wide and for the upright clip. The clips are 1920 × 1080 and 720 × 1280 |
-| `QUALITY` | of the clip: 23 is finer and larger, 28 coarser and smaller |
+| `QUALITY` | of the clip, to begin with: 23 is finer and larger, 28 coarser and smaller. A clip above 5 MB, 9 for `dive` or 4 for phones is made again a bit coarser, until it fits or `QUALITY` is 32 |
 | `LEVEL` | the game's level of graphics, `highest` if left out |
 
 **If a new version of the game breaks it:** `record_flight.gd` builds on `tools/check/take_picture.gd` of the game, and uses its camera, hours, seasons and sky. Look there for what has a new name.
