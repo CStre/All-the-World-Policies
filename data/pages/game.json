@@ -70,7 +70,7 @@
 			"flight": {
 				"name": "seasons",
 				"phone": true,
-				"alt": "New York in the game, from summer to a winter night"
+				"alt": "Paris in the game, from summer to a winter night, with the Eiffel Tower"
 			},
 			"stops": [
 				{
@@ -114,13 +114,24 @@
 		},
 		{
 			"look": "flight",
-			"title": "Some nights are for looking.",
-			"text": "Stay a while. No clock is running.",
-			"screens": 3.2,
+			"title": "Climb to the roof of the world.",
+			"text": "The mountains of Nepal rise from real heights, above the plains of India.",
+			"screens": 3,
 			"flight": {
-				"name": "london",
+				"name": "nepal",
 				"phone": true,
-				"alt": "London in the game on a winter night, with lit windows and falling snow"
+				"alt": "The snowy mountains of Nepal in the game, in morning light"
+			}
+		},
+		{
+			"look": "flight",
+			"title": "Sail from sea to sea.",
+			"text": "Ships cross the Panama Canal, lock by lock. In a match, whoever holds its shores decides who sails through.",
+			"screens": 3,
+			"flight": {
+				"name": "panama",
+				"phone": true,
+				"alt": "Ships in the Panama Canal in the game, between green hills"
 			}
 		},
 		{
@@ -160,6 +171,39 @@
 					"text": "Each has a badge of its own."
 				}
 			]
+		},
+		{
+			"look": "flight",
+			"title": "Watch a storm go by.",
+			"text": "Weather drifts over the map, with rain below the clouds and lightning in them.",
+			"screens": 3,
+			"flight": {
+				"name": "storm",
+				"phone": true,
+				"alt": "A thunderstorm in the game, seen from the side, with rain and lightning"
+			}
+		},
+		{
+			"look": "flight",
+			"title": "Stay until the lights come on.",
+			"text": "Afternoon turns to evening, and evening to night.",
+			"screens": 3,
+			"flight": {
+				"name": "newyork",
+				"phone": true,
+				"alt": "New York in the game, from an autumn afternoon to a night full of lit windows"
+			}
+		},
+		{
+			"look": "flight",
+			"title": "Some nights are for looking.",
+			"text": "Stay a while. No clock is running.",
+			"screens": 3.2,
+			"flight": {
+				"name": "london",
+				"phone": true,
+				"alt": "London in the game on a winter night, with lit windows and falling snow"
+			}
 		},
 		{
 			"look": "flight",

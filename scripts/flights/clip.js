@@ -71,6 +71,7 @@ export const openClip = async (bytes, canvas) => {
 		let best;
 		for (const i of ready.keys()) if (best === undefined || Math.abs(i - wanted) < Math.abs(best - wanted)) best = i;
 		if (best === undefined || best === shown || (shown >= 0 && Math.abs(shown - wanted) <= Math.abs(best - wanted))) return;
+		if (!canvas.width) Object.assign(canvas, {width, height});
 		pen.drawImage(ready.get(best), 0, 0);
 		shown = best;
 	};
@@ -107,12 +108,14 @@ export const openClip = async (bytes, canvas) => {
 			fill();
 			return !broken;
 		},
-		/** Gives the memory back while nobody sees the clip. What was drawn last stays. */
+		/** Gives the memory back while nobody sees the clip. The canvas is part of that, because phones only allow so much of them. */
 		rest() {
 			for (const one of ready.values()) one.close();
 			ready.clear();
 			const old = decoder;
 			decoder = undefined;
+			canvas.width = canvas.height = 0;
+			shown = -1;
 			if (old && old.state !== 'closed') old.close();
 		},
 	};
