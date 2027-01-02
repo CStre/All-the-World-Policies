@@ -12,13 +12,15 @@ export const element = (tag, attributes = {}, ...inside) => {
 export const words = text => text.split(/(\[[^\]]+\]\([^)]+\))/).map(part => {
 	const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
 	if (!link) return part;
-	return link[2] === '#write' ? element('button', {class: 'link', type: 'button', 'data-write': ''}, link[1]) : element('a', {href: link[2]}, link[1]);
+	return link[2] === '#write'
+		? element('button', {class: 'link', type: 'button', 'data-write': ''}, link[1])
+		: element('a', {href: link[2]}, link[1]);
 });
 
 /** One paragraph, or several if the data has a list of texts. */
 export const paragraphs = texts => [texts ?? []].flat().map(text => element('p', {}, words(text)));
 
-export const picture = image => image && element('img', {src: `images/${image.file}`, alt: image.alt, loading: image.now ? undefined : 'lazy'});
+export const picture = image => image && element('img', {src: `images/${image.file}`, alt: image.alt, loading: 'lazy'});
 
 /** A button that opens the contact form. */
 export const writeButton = text => text && element('button', {class: 'button', type: 'button', 'data-write': ''}, text);

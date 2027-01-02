@@ -9,6 +9,9 @@ export const buildPage = page => element('article', {id: page.id}, page.cover ? 
 		section.note && element('p', {class: 'small'}, words(section.note)),
 		section.cards.map(card => buildCard(card, section.title ? 'h3' : 'h2')))));
 
-const opening = page => element('div', {class: 'opening'}, element('div', {}, element('h1', {}, page.title), paragraphs(page.text), writeButton(page.button)));
+const opening = page => element('div', {class: 'opening'},
+	element('div', {}, element('h1', {}, page.title), paragraphs(page.text), writeButton(page.button)));
 
-const cover = page => element('section', {class: 'flight cover'}, element('div', {class: 'head'}, element('h1', {}, page.title), paragraphs(page.text)), flying(page.cover, true));
+const cover = page => element('section', {class: 'flight cover'},
+	element('div', {class: 'head'}, element('h1', {}, page.title), paragraphs(page.text)),
+	flying(page.cover, true));

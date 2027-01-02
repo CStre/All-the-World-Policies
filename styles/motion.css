@@ -1,3 +1,4 @@
+/* What moves as it comes into sight, and everything standing still for people who ask for that. */
 .arrives { transition: opacity .8s ease var(--late, 0s), transform .9s cubic-bezier(.2, .8, .3, 1) var(--late, 0s); }
 .wait { opacity: 0; transform: translateY(36px); }
 

@@ -1,67 +1,93 @@
-/* Glass for what floats above the page: light by day, dark by night, and never so clear that words on it are hard to read. */
-:root {
-	--glass: linear-gradient(180deg, light-dark(#ffffff8c, #8296b429), light-dark(#ffffff40, #8296b412)), light-dark(#f7fbfcc7, #10293dc7);
-	--clear: blur(22px) saturate(1.9) brightness(1.04);
-	--shine: light-dark(#ffffffb3, #ffffff38);
-	--rim: light-dark(#ffffffe6, #ffffff6b);
-	--rim-2: light-dark(#ffffff59, #ffffff14);
-	--touch: light-dark(#0b243812, #ffffff17);
-	--spring: cubic-bezier(.34, 1.56, .64, 1);
-}
-.glass { isolation: isolate; background: var(--glass); -webkit-backdrop-filter: var(--clear); backdrop-filter: var(--clear); box-shadow: 0 10px 32px #0b243833, 0 1px 2px #0b243826, inset 0 1px 0 var(--shine); color: var(--ink); }
-/* Its rim catches the light in two corners. */
-.glass::before {
-	content: ""; position: absolute; z-index: 1; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
-	background: linear-gradient(140deg, var(--rim), var(--rim-2) 28%, transparent 48%, transparent 62%, var(--rim-2) 82%, var(--rim));
-	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* And a light follows the pointer. */
-.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(180px circle at var(--x, 50%) var(--y, 0%), var(--shine), transparent 70%); }
-.moves .glass:hover::after { opacity: .5; }
-.glass > * { position: relative; z-index: 2; }
-
 /* The floating bar at the top. The chosen page lies on yellow, like "Your turn" in the game, and the yellow glides to the next one. */
-header { position: fixed; z-index: 5; inset: max(14px, env(safe-area-inset-top)) 0 auto; padding-inline: 14px; display: grid; justify-content: center; pointer-events: none; }
-.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 5px 5px 5px 12px; border-radius: 999px; pointer-events: auto; }
-.name { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font: 400 21px/1.5 Pacifico, cursive; text-decoration: none; white-space: nowrap; }
+header {
+	position: fixed;
+	z-index: 5;
+	inset: max(14px, env(safe-area-inset-top)) 0 auto;
+	padding-inline: 14px;
+	display: grid;
+	justify-content: center;
+	pointer-events: none;
+}
+.bar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 5px 5px 5px 12px;
+	border-radius: 999px;
+	pointer-events: auto;
+}
+.name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	color: inherit;
+	font: 400 21px/1.5 Pacifico, cursive;
+	text-decoration: none;
+	white-space: nowrap;
+}
 .name img { width: 34px; height: 34px; }
 .bar nav { position: relative; display: flex; gap: 2px; }
-.bar nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 999px; color: inherit; font-size: 16px; text-decoration: none; transition: color .2s, background .2s; }
+.bar nav a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 15px;
+	border-radius: 999px;
+	color: inherit;
+	font-size: 16px;
+	text-decoration: none;
+	transition: color .2s, background .2s;
+}
 .bar nav a:hover { background: var(--touch); }
 .bar nav a[aria-current] { color: var(--deep); background: none; }
-.thumb { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: var(--sun); box-shadow: inset 0 1px 0 #ffffff8c, 0 2px 8px #0b24382e; pointer-events: none; }
-.round { place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--touch); color: inherit; cursor: pointer; }
+.thumb {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 0;
+	border-radius: 999px;
+	background: var(--sun);
+	box-shadow: inset 0 1px 0 #ffffff8c, 0 2px 8px #0b24382e;
+	pointer-events: none;
+}
+.round {
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--touch);
+	color: inherit;
+	cursor: pointer;
+}
 .moves .round { transition: transform .45s var(--spring); }
 .round:active { transform: scale(.9); }
 .round svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .menu { display: none; }
-
-/* On phones and small tablets, the pages are in a menu that floats in from the side. */
-.side { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(312px, 100vw - 64px); height: auto; max-width: none; max-height: none; padding: 12px 12px 24px; border: 0; border-radius: 28px; overflow: hidden auto; overscroll-behavior: contain; }
-.side::backdrop { background: #071c2c59; }
-.side .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-left: 8px; }
-.shut { display: grid; }
-.side nav { display: grid; gap: 4px; }
-.side nav a { display: flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 18px; color: inherit; font: 500 19px Fredoka, sans-serif; text-decoration: none; }
-.side nav a:hover { background: var(--touch); }
-.side nav a[aria-current] { background: var(--sun); color: var(--deep); }
-.moves .side { translate: calc(100% + 24px); transition: translate .45s cubic-bezier(.22, 1.25, .36, 1), display .45s allow-discrete, overlay .45s allow-discrete; }
-.moves .side[open] { translate: 0; }
-@starting-style { .moves .side[open] { translate: calc(100% + 24px); } }
-
-footer { background: var(--deep); color: #bcd8e6; padding: clamp(48px, 7vw, 88px) 20px 48px; text-align: center; }
-footer > div { max-width: 760px; margin: auto; }
-footer .lettering { color: var(--cream); }
-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 18px 0 26px; padding: 0; list-style: none; }
-footer ul a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #bcd8e6; text-decoration: none; }
-footer ul a:hover { color: #fff; text-decoration: underline; }
-footer .small { color: #8fb2c4; margin-top: 12px; }
 
 @media (max-width: 960px) {
 	header { justify-content: stretch; }
 	.menu { display: grid; }
 	.bar nav { display: none; }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-	.glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* The end of every page. */
+footer { background: var(--deep); color: #bcd8e6; padding: clamp(48px, 7vw, 88px) 20px 48px; text-align: center; }
+footer > div { max-width: 760px; margin: auto; }
+footer .lettering { color: var(--cream); }
+footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px 8px;
+	margin: 18px 0 26px;
+	padding: 0;
+	list-style: none;
 }
+footer ul a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #bcd8e6; text-decoration: none; }
+footer ul a:hover { color: #fff; text-decoration: underline; }
+footer .small { color: #8fb2c4; margin-top: 12px; }

@@ -1,6 +1,6 @@
 // Shows the page that the address asks for, such as #privacy, and the first one otherwise.
-import {closeContact} from './contact.js';
-import {moveScenes} from './motion.js';
+import {closeContact} from './parts/contact.js';
+import {moveScenes} from './flights/motion.js';
 
 export const followAddress = (site, pages) => {
 	const show = () => {

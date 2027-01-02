@@ -1,6 +1,6 @@
 // What moves while someone scrolls. Nothing does on a calm page, see calm.js.
 import {calm} from './calm.js';
-import {isNear, restFlight, showFlight} from './flights.js';
+import {isNear, restFlight, showFlight} from './film.js';
 
 /** A flight first grows from a rounded box to the whole window. That takes so many heights of the window. */
 const GROW = 0.6;
@@ -29,7 +29,8 @@ const between = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (t
 const showWords = (hold, part, open) => {
 	const all = [...hold.querySelectorAll('[data-at]')], at = all.map(one => Number(one.dataset.at));
 	all.forEach((one, i) => {
-		const comes = i === 0 ? between(open, 0.7, 1) : between(part, at[i] - 0.05, at[i]), goes = i === all.length - 1 ? 0 : between(part, at[i + 1] - 0.1, at[i + 1] - 0.05);
+		const comes = i === 0 ? between(open, 0.7, 1) : between(part, at[i] - 0.05, at[i]);
+		const goes = i === all.length - 1 ? 0 : between(part, at[i + 1] - 0.1, at[i + 1] - 0.05);
 		one.style.opacity = Math.min(comes, 1 - goes);
 	});
 };

@@ -1,6 +1,7 @@
-// Flights of the game's camera that scrolling plays forward and back. Each one is a clip without sound in images/flights/, recorded from
-// the game as record/README.md says. Before a clip has loaded, and for people who ask for less motion, there are still pictures of it.
-import {element} from './element.js';
+// Flights of the game's camera that scrolling plays forward and back. Each one is a clip without sound in images/flights/.
+// tools/scenes/ in the repository of the game records them. Before a clip has loaded, and for
+// people who ask for less motion, there are still pictures of it.
+import {element} from '../element.js';
 import {calm} from './calm.js';
 import {canBeFine, openClip} from './clip.js';
 
@@ -88,8 +89,8 @@ const go = flight => {
 	flight.going = true;
 	let last;
 	const step = now => {
-		const left = flight.goal - flight.at;
-		flight.at = Math.abs(left) < 0.0004 ? flight.goal : flight.at + left * (1 - Math.exp(-Math.min(now - (last ?? now - 16), 64) / CALM_DOWN));
+		const left = flight.goal - flight.at, time = Math.min(now - (last ?? now - 16), 64);
+		flight.at = Math.abs(left) < 0.0004 ? flight.goal : flight.at + left * (1 - Math.exp(-time / CALM_DOWN));
 		last = now;
 		const works = flight.clip.show(Math.round(flight.at * (flight.clip.count - 1)));
 		if (!works) {

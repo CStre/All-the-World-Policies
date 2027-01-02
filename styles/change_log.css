@@ -1,14 +1,46 @@
 /* The change log: one box for each version, with its number in front. */
-.changes { width: min(860px, 100% - 40px); margin-inline: auto; padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 96px); display: grid; gap: 12px; }
+.changes {
+	width: min(860px, 100% - 40px);
+	margin-inline: auto;
+	padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 96px);
+	display: grid;
+	gap: 12px;
+}
 .changes details { border: 0; border-radius: 26px; background: var(--soft); }
 .changes summary { min-height: 72px; padding: 12px 24px 12px 14px; justify-content: flex-start; border-radius: 26px; }
 .changes summary::after { margin-left: auto; }
 .changes summary h2 { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.25; }
-.number { flex: none; display: grid; place-items: center; min-width: 52px; height: 44px; padding: 0 10px; border-radius: 22px; background: var(--sea); color: var(--cream); font-size: 18px; }
+.number {
+	flex: none;
+	display: grid;
+	place-items: center;
+	min-width: 52px;
+	height: 44px;
+	padding: 0 10px;
+	border-radius: 22px;
+	background: var(--sea);
+	color: var(--cream);
+	font-size: 18px;
+}
 details[open] .number { background: var(--sun); color: var(--deep); }
 .changes ul { margin: 0; padding: 4px 24px 24px 14px; list-style: none; display: grid; gap: 12px; }
-.changes li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: baseline; color: var(--quiet); font-size: 16px; line-height: 1.5; }
-.kind { padding: 2px 0; border-radius: 12px; text-align: center; font: 500 14px/1.5 Fredoka, sans-serif; background: var(--bg); color: var(--ink); }
+.changes li {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr);
+	gap: 14px;
+	align-items: baseline;
+	color: var(--quiet);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.kind {
+	padding: 2px 0;
+	border-radius: 12px;
+	text-align: center;
+	font: 500 14px/1.5 Fredoka, sans-serif;
+	background: var(--bg);
+	color: var(--ink);
+}
 .kind.added { background: var(--sun); color: var(--deep); }
 .kind.fixed { background: var(--coral); color: var(--deep); }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

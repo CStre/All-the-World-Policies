@@ -1,9 +1,9 @@
 // Builds the whole website from the files in data/. site.json lists the pages, and each has a file in data/pages/.
 import {element} from './element.js';
-import {buildHeader, buildFooter} from './header.js';
+import {buildHeader, buildFooter} from './parts/header.js';
 import {buildPage} from './page.js';
-import {buildContact} from './contact.js';
-import {watchArrivals, watchScenes} from './motion.js';
+import {buildContact} from './parts/contact.js';
+import {watchArrivals, watchScenes} from './flights/motion.js';
 import {followAddress} from './address.js';
 
 const read = async file => {

@@ -1,11 +1,12 @@
 // The yellow behind the chosen page in the bar. It glides to the next one as if on a spring, a little too far and back.
-import {element} from './element.js';
-import {calm} from './calm.js';
+import {element} from '../element.js';
+import {calm} from '../flights/calm.js';
 
 const STIFF = 300, DAMPED = 17;
 
 export const follow = tabs => {
-	const thumb = element('span', {class: 'thumb', 'aria-hidden': true}), at = {x: 0, wide: 0}, speed = {x: 0, wide: 0}, goal = {x: 0, wide: 0};
+	const thumb = element('span', {class: 'thumb', 'aria-hidden': true});
+	const at = {x: 0, wide: 0}, speed = {x: 0, wide: 0}, goal = {x: 0, wide: 0};
 	let last = 0, runs = false, placed = false;
 	tabs.prepend(thumb);
 

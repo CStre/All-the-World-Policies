@@ -48,7 +48,8 @@ const PATIENCE = 2500;
 /** Opens a clip for showing on a canvas. It fails where the browser can't do this. */
 export const openClip = async (bytes, canvas) => {
 	const {pictures, width, height, setup} = readClip(bytes);
-	if (!globalThis.VideoDecoder || !(await VideoDecoder.isConfigSupported(setup)).supported) throw new Error('Single pictures can\'t be decoded here');
+	const works = globalThis.VideoDecoder && (await VideoDecoder.isConfigSupported(setup)).supported;
+	if (!works) throw new Error('Single pictures of this clip can’t be decoded here');
 	canvas.width = width;
 	canvas.height = height;
 	const pen = canvas.getContext('2d', {alpha: false});
@@ -84,7 +85,10 @@ export const openClip = async (bytes, canvas) => {
 				decoder = new VideoDecoder({output: keep, error: error => { broken = error; }});
 				decoder.configure(setup);
 			}
-			for (const i of groups[next]) decoder.decode(new EncodedVideoChunk({type: pictures[i].whole ? 'key' : 'delta', timestamp: i, data: pictures[i].data}));
+			for (const i of groups[next]) {
+				const {whole, data} = pictures[i];
+				decoder.decode(new EncodedVideoChunk({type: whole ? 'key' : 'delta', timestamp: i, data}));
+			}
 			await Promise.race([decoder.flush(), new Promise((_, failed) => setTimeout(failed, PATIENCE, new Error('Decoding takes too long')))]);
 		} catch (error) {
 			// Resting closes the decoder on purpose.

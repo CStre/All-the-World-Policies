@@ -1,3 +1,4 @@
+/* The contact form, which opens over the page. */
 dialog {
 	width: min(560px,calc(100vw - 24px));
 	max-height: calc(100dvh - 24px);
@@ -10,26 +11,12 @@ dialog {
 	overflow: auto;
 }
 
-dialog::backdrop {
-	background: #071c2c99;
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-}
+dialog::backdrop { background: #071c2c99; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
-dialog[open] {
-	animation: pop .4s cubic-bezier(.25,1.5,.5,1);
-}
-@keyframes pop {
-	from {
-		opacity: 0;
-		transform: translateY(30px) scale(.94);
-	}
-}
+dialog[open] { animation: pop .4s cubic-bezier(.25,1.5,.5,1); }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.94); }; }
 
-dialog h2 {
-	font-size: 32px;
-	padding-right: 48px;
-}
+dialog h2 { font-size: 32px; padding-right: 48px; }
 
 .close {
 	position: absolute;
@@ -45,11 +32,7 @@ dialog h2 {
 	cursor: pointer;
 }
 
-label {
-	display: block;
-	margin-top: 18px;
-	font: 500 17px Fredoka,sans-serif;
-}
+label { display: block; margin-top: 18px; font: 500 17px Fredoka,sans-serif; }
 
 input,textarea {
 	display: block;
@@ -63,28 +46,12 @@ input,textarea {
 	padding: 12px 14px;
 }
 
-textarea {
-	min-height: 140px;
-	resize: vertical;
-}
+textarea { min-height: 140px; resize: vertical; }
 
-.trap {
-	position: absolute;
-	left: -9999px;
-}
+.trap { position: absolute; left: -9999px; }
 
-form .button {
-	width: 100%;
-	margin-top: 22px;
-}
-form .small {
-	margin-top: 14px;
-}
+form .button { width: 100%; margin-top: 22px; }
+form .small { margin-top: 14px; }
 
-.told {
-	margin-top: 16px;
-	font-size: 17px;
-}
-.told:empty {
-	display: none;
-}
+.told { margin-top: 16px; font-size: 17px; }
+.told:empty { display: none; }

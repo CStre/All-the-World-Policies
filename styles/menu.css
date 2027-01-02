@@ -1,0 +1,39 @@
+/* On phones and small tablets, the pages are in a menu that floats in from the side. */
+.side {
+	position: fixed;
+	inset: 12px 12px 12px auto;
+	margin: 0;
+	width: min(312px, 100vw - 64px);
+	height: auto;
+	max-width: none;
+	max-height: none;
+	padding: 12px 12px 24px;
+	border: 0;
+	border-radius: 28px;
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+}
+.side::backdrop { background: #071c2c59; }
+.side .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-left: 8px; }
+.shut { display: grid; }
+.side nav { display: grid; gap: 4px; }
+.side nav a {
+	display: flex;
+	align-items: center;
+	min-height: 52px;
+	padding: 0 20px;
+	border-radius: 18px;
+	color: inherit;
+	font: 500 19px Fredoka, sans-serif;
+	text-decoration: none;
+}
+.side nav a:hover { background: var(--touch); }
+.side nav a[aria-current] { background: var(--sun); color: var(--deep); }
+.moves .side {
+	translate: calc(100% + 24px);
+	transition: translate .45s cubic-bezier(.22, 1.25, .36, 1), display .45s allow-discrete, overlay .45s allow-discrete;
+}
+.moves .side[open] { translate: 0; }
+@starting-style {
+	.moves .side[open] { translate: calc(100% + 24px); }
+}

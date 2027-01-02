@@ -1,0 +1,45 @@
+/* What holds the page is as high as --screens windows, and its view stays in sight that long. */
+.hold { --open: 0; height: calc(var(--screens) * 100vh); }
+.view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* The picture always has the size of the window. Only the box around it grows: --open goes from 0 to 1, see motion.js. */
+.view { --high: min(76vh, var(--wide) * .5625); --left: calc(1 - var(--open)); }
+.view .film {
+	position: absolute;
+	inset: 0;
+	--above: calc((100% - var(--high)) / 2 * var(--left));
+	--beside: calc((100% - var(--wide)) / 2 * var(--left));
+	clip-path: inset(var(--above) var(--beside) round calc(var(--round) * var(--left)));
+}
+.flight .hold { margin-top: calc(clamp(24px, 4vh, 40px) - (100vh - min(76vh, var(--wide) * .5625)) / 2); }
+.cover { padding-top: clamp(104px, 13vh, 140px); }
+
+/* A clip lies exactly on its first picture. */
+.film { position: relative; overflow: hidden; background: var(--deep); }
+.film img, .film canvas, .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film canvas, .film video { position: absolute; inset: 0; }
+
+.words, .stills figcaption {
+	position: absolute;
+	z-index: 2;
+	left: calc((100vw - var(--wide)) / 2);
+	bottom: clamp(28px, 6vh, 64px);
+	width: fit-content;
+	max-width: var(--wide);
+	padding: 10px 20px;
+	border-radius: 24px;
+	background: #0c3049f0;
+	box-shadow: inset 0 0 0 1.5px #7fdcff40;
+	color: #fff;
+	font: 500 clamp(17px, 1.6vw, 22px)/1.3 Fredoka, sans-serif;
+}
+.stills { width: var(--wide); margin: clamp(24px, 4vh, 40px) auto 0; display: grid; gap: 20px; }
+.stills figure { position: relative; margin: 0; }
+.stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }
+.stills figcaption { left: 20px; bottom: 20px; max-width: calc(100% - 40px); }
+
+/* An upright screen gets an upright box. */
+@media (max-aspect-ratio: 3/4) {
+	.view { --high: 72vh; }
+	.flight .hold { margin-top: calc(28px - 14vh); }
+	.stills img { aspect-ratio: 4 / 5; }
+}

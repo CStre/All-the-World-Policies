@@ -1,9 +1,9 @@
 // The sections that are more than cards. Each stands in a container of its own.
 import {element, paragraphs, picture} from './element.js';
 import {buildCard, icon} from './card.js';
-import {film, still} from './flights.js';
-import {changes} from './change_log.js';
-import {calm} from './calm.js';
+import {film, still} from './flights/film.js';
+import {changes} from './parts/change_log.js';
+import {calm} from './flights/calm.js';
 
 /** A flight: a rounded box that grows to the whole window, holds the page while it plays, and has a text for each of its moments. A calm
 page shows a picture for each text instead. */
@@ -29,10 +29,12 @@ const facts = section => element('section', {class: 'facts'}, element('dl', {},
 const features = section => element('section', {class: 'features'}, head(section), element('ul', {}, section.features.map(one =>
 	element('li', {class: 'feature'}, icon(one.icon), element('div', {}, element('h3', {}, one.title), paragraphs(one.text))))));
 
-const end = section => element('section', {class: 'end'}, element('div', {class: 'arrives'}, picture(section.image), element('h2', {}, section.title), paragraphs(section.text)));
+const end = section => element('section', {class: 'end'},
+	element('div', {class: 'arrives'}, picture(section.image), element('h2', {}, section.title), paragraphs(section.text)));
 
 /** A few sentences that stand for themselves, such as the mission. */
-const words = section => element('section', {class: 'saying'}, element('div', {class: 'arrives'}, element('h2', {}, section.title), paragraphs(section.text)));
+const words = section => element('section', {class: 'saying'},
+	element('div', {class: 'arrives'}, element('h2', {}, section.title), paragraphs(section.text)));
 
 const gallery = section => element('section', {class: 'gallery'}, head(section), element('ul', {}, section.pictures.map(one =>
 	element('li', {class: 'arrives'}, picture(one.image), element('div', {}, element('h3', {}, one.title), paragraphs(one.text))))));

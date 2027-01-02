@@ -2,6 +2,8 @@
 
 Everything that visitors read is in `data/`, as JSON. A missing comma breaks the whole website, so open the page once before you push.
 
+**The website is in British English:** colour, licence, organisation, 31 December 2026. The game and its store pages are in American English, and so are names in the code, such as `color`.
+
 In any text, `[words](https://example.com)` is a link, `[words](#privacy)` leads to a page, and `[words](#write)` opens the contact form.
 
 ## A page
@@ -31,9 +33,17 @@ The home page has a `cover`, a flight below its title. Any page can have section
 | `flight` | `title` and `text`, and below them a box that grows to the whole window and plays a flight. `screens` is how many windows high that is: more makes it slower. Each of the `stops`, which can be left out, has a `text` and `at`, the part of the flight from 0 to 1 where it appears |
 | `choice` | `title`, `text`, a flight in a box that doesn't grow, and `cards` |
 | `features` | `title`, and a list of `features`, each with an `icon` from `images/icons/`, a `title` and a `text` |
+| `words` | `title` and `text` that stand for themselves, such as the mission |
+| `gallery` | `title`, and a list of `pictures`, each with an `image`, a `title` and a `text` |
+| `platforms` | `title`, `text`, and a list of `platforms`, each with an `icon`, a `title` and a `text` |
+| `changes` | the change log, see below |
 | `facts` | large numbers, each with a `text` |
 | `end` | a small picture with `title` and `text` in the middle |
 
 **An icon** is an SVG of 24 × 24 with lines 2 wide and round ends. Only its shape counts, because the page gives it its color. Draw it yourself: Apple's own symbols aren't allowed on websites.
 
-**A flight** is `"flight": {"name": "dive", "phone": true, "alt": "…"}`. The name is the one in `record/flights.json`, and `phone` says that there is an upright clip too. **A picture** is `"image": {"file": "icon.webp", "alt": "…"}`, with a file in `images/`. `alt` describes what is to be seen for people who can't see it.
+**The change log** is the game's own. `data/change_log.json` is a copy that nobody edits by hand: `python3 tools/take_change_log.py <folder of the game>` makes it, leaves out what players don't need and puts it into British English. Run it with every new version of the game.
+
+**The pictures in `images/scenes/`** are those of the App Store without their headlines, 1440 × 900. `tools/store/take_pictures.sh` in the game takes them.
+
+**A flight** is `"flight": {"name": "dive", "phone": true, "alt": "…"}`. The name is the one in `tools/scenes/scenes.json` in the repository of the game, and `phone` says that there is an upright clip too. **A picture** is `"image": {"file": "icon.webp", "alt": "…"}`, with a file in `images/`. `alt` describes what is to be seen for people who can't see it.
