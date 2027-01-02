@@ -1,6 +1,12 @@
 // Reads a clip and decodes single pictures of it, forward as quickly as backward. The browser's own player is made for playing forward:
 // asked to go back, some browsers show nothing until the scrolling stops.
 
+/** HEVC, in which the fine clips are: half as large as H.264 at the same quality, but not every browser can decode it. */
+const FINE = 'hvc1.1.6.L153.B0';
+
+export const canBeFine = async () => Boolean(globalThis.VideoDecoder
+	&& (await VideoDecoder.isConfigSupported({codec: FINE, codedWidth: 2560, codedHeight: 1440}).catch(() => ({}))).supported);
+
 const read = (view, at) => view.getUint32(at);
 const nameOf = (view, at) => String.fromCharCode(...new Uint8Array(view.buffer, at, 4));
 
@@ -17,7 +23,7 @@ const find = (view, path, from = 0, to = view.byteLength) => {
 const readClip = bytes => {
 	const view = new DataView(bytes), table = name => find(view, ['moov', 'trak', 'mdia', 'minf', 'stbl', name])[0] + 4;
 	const [format] = find(view, ['moov', 'trak', 'mdia', 'minf', 'stbl', 'stsd']), entry = format + 8;
-	const [setup, setupEnd] = find(view, ['avcC'], entry + 86, entry + read(view, entry));
+	const about = name => find(view, [name], entry + 86, entry + read(view, entry)), [setup, setupEnd] = about('avcC') ?? about('hvcC');
 	const sizes = table('stsz'), count = read(view, sizes + 4), wholes = table('stss'), places = table('stco'), runs = table('stsc');
 	const starts = new Set(Array.from({length: read(view, wholes)}, (_, i) => read(view, wholes + 4 + i * 4) - 1));
 	const pictures = [];
@@ -31,8 +37,9 @@ const readClip = bytes => {
 		}
 	}
 	const hex = [1, 2, 3].map(i => view.getUint8(setup + i).toString(16).padStart(2, '0')).join('');
+	const codec = nameOf(view, entry + 4) === 'avc1' ? `avc1.${hex}` : FINE;
 	return {pictures, width: view.getUint16(entry + 32), height: view.getUint16(entry + 34),
-		setup: {codec: `avc1.${hex}`, description: new Uint8Array(bytes, setup, setupEnd - setup), optimizeForLatency: true}};
+		setup: {codec, description: new Uint8Array(bytes, setup, setupEnd - setup), optimizeForLatency: true}};
 };
 
 /** How long a group of pictures may take before this counts as not working, in milliseconds. */
@@ -57,7 +64,8 @@ export const openClip = async (bytes, canvas) => {
 		ready.set(made.timestamp, made);
 		draw();
 	};
-	const needed = () => [groupOf.get(wanted), groupOf.get(wanted) + way, groupOf.get(wanted) - way];
+	/** The group that is needed now, and then the next one on the way. */
+	const needed = () => [groupOf.get(wanted), groupOf.get(wanted) + way];
 	const draw = () => {
 		let best;
 		for (const i of ready.keys()) if (best === undefined || Math.abs(i - wanted) < Math.abs(best - wanted)) best = i;
@@ -67,8 +75,7 @@ export const openClip = async (bytes, canvas) => {
 	};
 	const fill = async () => {
 		if (busy || broken) return;
-		// The group that is needed now, and then the next one on the way.
-		const next = needed().slice(0, 2).find(g => groups[g] && !groups[g].every(i => ready.has(i)));
+		const next = needed().find(g => groups[g] && !groups[g].every(i => ready.has(i)));
 		if (next === undefined) return;
 		busy = true;
 		for (const [i, one] of ready) if (!needed().includes(groupOf.get(i))) { one.close(); ready.delete(i); }

@@ -2,7 +2,7 @@
 // the game as record/README.md says. Before a clip has loaded, and for people who ask for less motion, there are still pictures of it.
 import {element} from './element.js';
 import {calm} from './calm.js';
-import {openClip} from './clip.js';
+import {canBeFine, openClip} from './clip.js';
 
 /** An upright screen gets a clip of its own, if there is one. */
 const UPRIGHT = '(max-aspect-ratio: 3/4)';
@@ -38,16 +38,23 @@ export const restFlight = film => { if (film.flight?.clip && !film.flight.going)
 /** Whether it is time to load the clip of something on the page. */
 export const isNear = box => box.width > 0 && box.bottom > -innerHeight * AHEAD && box.top < innerHeight * (1 + AHEAD);
 
+/** The whole clip is here before it is shown, so that no picture has to wait for the network. */
+const fetchClip = async address => {
+	const reply = await fetch(address);
+	if (!reply.ok) throw new Error(`${address}: ${reply.status}`);
+	return reply.arrayBuffer();
+};
+
 const load = async film => {
 	const flight = film.flight;
 	flight.loading = true;
 	try {
-		// The whole clip is here before it is shown, so that no picture has to wait for the network.
-		const reply = await fetch(`images/flights/${flight.name}${flight.phone && matchMedia(UPRIGHT).matches ? '_phone' : ''}.mp4`);
-		if (!reply.ok) throw new Error(`${flight.name}: ${reply.status}`);
-		const bytes = await reply.arrayBuffer(), canvas = element('canvas', {'aria-hidden': true});
-		flight.usePlayer = async () => { flight.clip = await openPlayer(bytes, film); };
-		flight.clip = await openClip(bytes, canvas).catch(() => undefined);
+		const file = `images/flights/${flight.name}${flight.phone && matchMedia(UPRIGHT).matches ? '_phone' : ''}`;
+		const canvas = element('canvas', {'aria-hidden': true});
+		flight.usePlayer = async () => { flight.clip = await openPlayer(await fetchClip(`${file}.mp4`), film); };
+		// The fine clip where the browser can decode it, then the plain one, and then the browser's own player.
+		if (await canBeFine()) flight.clip = await openClip(await fetchClip(`${file}_fine.mp4`), canvas).catch(() => undefined);
+		flight.clip ??= await openClip(await fetchClip(`${file}.mp4`), canvas).catch(() => undefined);
 		if (flight.clip) film.append(canvas);
 		else await flight.usePlayer();
 		flight.at = flight.goal;
