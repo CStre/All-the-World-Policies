@@ -23,15 +23,17 @@ A section without a `look` has `cards`, and if you like a `title` and a `note` a
 | `questions` | a list of `question` and `answer`, which open with a click |
 | `keys`, `languages` | keys of a keyboard, and languages with `code` and `name` |
 
-## The home page
-It has a `cover`, a flight or picture behind its title, and sections with a `look`:
+## Sections with a look
+The home page has a `cover`, a flight below its title. Any page can have sections with a `look`:
 
 | `look` | What it shows |
 | --- | --- |
-| `flight` | holds the page while scrolling plays a flight, with `title` above. `screens` is how many windows high that is: more makes it slower. Each of the `stops` has a `text` and `at`, the part of the flight from 0 to 1 where it appears |
-| `scene` | a flight or picture from edge to edge, with `title` and `text` on it |
-| `choice` | `title`, `text`, one large flight or picture, and `cards` |
+| `flight` | `title` and `text`, and below them a box that grows to the whole window and plays a flight. `screens` is how many windows high that is: more makes it slower. Each of the `stops`, which can be left out, has a `text` and `at`, the part of the flight from 0 to 1 where it appears |
+| `choice` | `title`, `text`, a flight in a box that doesn't grow, and `cards` |
+| `features` | `title`, and a list of `features`, each with an `icon` from `images/icons/`, a `title` and a `text` |
 | `facts` | large numbers, each with a `text` |
 | `end` | a small picture with `title` and `text` in the middle |
+
+**An icon** is an SVG of 24 × 24 with lines 2 wide and round ends. Only its shape counts, because the page gives it its color. Draw it yourself: Apple's own symbols aren't allowed on websites.
 
 **A flight** is `"flight": {"name": "dive", "phone": true, "alt": "…"}`. The name is the one in `record/flights.json`, and `phone` says that there is an upright clip too. **A picture** is `"image": {"file": "icon.webp", "alt": "…"}`, with a file in `images/`. `alt` describes what is to be seen for people who can't see it.

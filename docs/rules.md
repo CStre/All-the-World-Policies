@@ -7,7 +7,7 @@ The App Store asks for some of these pages, and App Store Connect links to them.
 | `#support` | Support URL | a way to reach the developer that really works |
 | `#privacy` | Privacy Policy URL, User Privacy Choices URL, and from the game's settings | which data is collected and how, what it is used for, who else gets it, how long it is kept, and how to have it deleted |
 | `#age` | Age Suitability URL | what parents should know: conflict without blood, real countries, no chat, no purchases |
-| `#accessibility` | Accessibility URL | only what the released version can do. It should agree with what is ticked in App Store Connect |
+| `#accessibility` | Accessibility URL | only what the released version can do. It should agree with what is ticked in App Store Connect. Not Voice Control, before the owner has tried it, and no remote for Apple TV: that version needs a controller |
 | `#copyright` | Copyright URL | who owns the game, and the licenses of what others made |
 | the home page | Marketing URL | the game |
 
