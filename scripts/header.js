@@ -1,10 +1,11 @@
 // The floating bar at the top, the menu at the side for small screens, and the end of the page.
 import {element} from './element.js';
+import {follow} from './thumb.js';
 
 const LINES = 'M4 7.5h16M4 12h16M4 16.5h16', CROSS = 'M6 6l12 12M18 6L6 18';
 
 const roundButton = (looks, label, shape) => {
-	const made = element('button', {class: looks, type: 'button', 'aria-label': label});
+	const made = element('button', {class: `round ${looks}`, type: 'button', 'aria-label': label});
 	made.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shape}"/></svg>`;
 	return made;
 };
@@ -16,13 +17,20 @@ const name = (site, pages) => element('a', {class: 'name', href: `#${pages[0].id
 /** The bar, and the menu that its button opens. The browser keeps the keyboard inside the menu, and Escape closes it. */
 export const buildHeader = (site, pages) => {
 	const menu = roundButton('menu', 'Menu', LINES), shut = roundButton('shut', 'Close', CROSS);
-	const side = element('dialog', {class: 'side', 'aria-label': 'Menu'}, element('div', {class: 'top'}, name(site, pages), shut), links(pages, 'Pages in the menu'));
+	const side = element('dialog', {class: 'side glass', 'aria-label': 'Menu'}, element('div', {class: 'top'}, name(site, pages), shut), links(pages, 'Pages in the menu'));
 	menu.setAttribute('aria-haspopup', 'dialog');
 	menu.addEventListener('click', () => side.showModal());
 	// A click on a page, on the cross or beside the menu closes it.
 	side.addEventListener('click', event => { if (event.target === side && event.clientX < side.offsetLeft || event.target.closest('a,.shut')) side.close(); });
 	matchMedia('(min-width:961px)').addEventListener('change', () => side.close());
-	return [element('header', {}, element('div', {}, name(site, pages), links(pages, 'Pages'), menu)), side];
+	const tabs = links(pages, 'Pages'), bar = element('div', {class: 'bar glass'}, name(site, pages), tabs, menu);
+	follow(tabs);
+	bar.addEventListener('pointermove', event => {
+		const box = bar.getBoundingClientRect();
+		bar.style.setProperty('--x', `${event.clientX - box.left}px`);
+		bar.style.setProperty('--y', `${event.clientY - box.top}px`);
+	});
+	return [element('header', {}, bar), side];
 };
 
 export const buildFooter = (site, pages) => element('footer', {}, element('div', {},
