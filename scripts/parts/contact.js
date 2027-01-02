@@ -1,5 +1,5 @@
 // The contact form, which opens over the page. Its texts, and where it sends messages, are in data/contact.json.
-import {element, words} from '../element.js';
+import {element, openDialog, words} from '../element.js';
 
 let box;
 
@@ -17,7 +17,7 @@ export const buildContact = contact => {
 		// People don't see this box. Programs that send spam tick it, and the service drops their messages.
 		element('input', {class: 'trap', type: 'checkbox', name: 'botcheck', tabindex: -1, 'aria-hidden': true}),
 		send, element('p', {class: 'small'}, words(contact.note)));
-	box = element('dialog', {id: 'write', 'aria-labelledby': 'write-title'}, close,
+	box = element('dialog', {id: 'write', tabindex: -1, 'aria-labelledby': 'write-title'}, close,
 		element('h2', {id: 'write-title'}, contact.title), form, told);
 
 	close.addEventListener('click', closeContact);
@@ -26,7 +26,7 @@ export const buildContact = contact => {
 		if (!event.target.closest('[data-write]')) return;
 		form.hidden = false;
 		told.textContent = '';
-		box.showModal();
+		openDialog(box);
 	});
 	form.addEventListener('submit', async event => {
 		event.preventDefault();

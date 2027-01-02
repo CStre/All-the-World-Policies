@@ -4,6 +4,8 @@ import {isNear, restFlight, showFlight} from './film.js';
 
 /** A flight first grows from a rounded box to the whole window. That takes so many heights of the window. */
 const GROW = 0.6;
+/** How long the box takes to catch up with the page, in milliseconds. */
+const GROW_LATE = 70;
 /** And its last picture stands for a moment before the page goes on. */
 const STAND = 0.12;
 
@@ -35,6 +37,15 @@ const showWords = (hold, part, open) => {
 	});
 };
 
+/** How far a box has grown, a little later than the page, as fingers scroll in small jumps. */
+const grow = (hold, goal) => {
+	const now = performance.now(), before = hold.open ?? {part: goal, at: now};
+	const time = Math.min(now - before.at, 34), left = goal - before.part;
+	hold.open = {part: Math.abs(left) < 0.001 ? goal : before.part + left * (1 - Math.exp(-time / GROW_LATE)), at: now};
+	if (hold.open.part !== goal) moveScenes();
+	return hold.open.part;
+};
+
 const fly = film => {
 	const box = film.getBoundingClientRect();
 	if (!isNear(box)) return restFlight(film);
@@ -42,7 +53,7 @@ const fly = film => {
 	// A flight in a box of its own goes on as long as it crosses the window.
 	if (!hold) return showFlight(film, between(-box.top, -innerHeight, box.height));
 	const {top, height} = hold.getBoundingClientRect(), view = hold.firstElementChild.offsetHeight;
-	const open = between(-top, 0, view * GROW), part = between(-top, view * GROW, height - view * (1 + STAND));
+	const open = grow(hold, between(-top, 0, view * GROW)), part = between(-top, view * GROW, height - view * (1 + STAND));
 	hold.style.setProperty('--open', open * open * (3 - 2 * open));
 	showWords(hold, part, open);
 	showFlight(film, part);

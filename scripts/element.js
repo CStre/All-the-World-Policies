@@ -17,6 +17,12 @@ export const words = text => text.split(/(\[[^\]]+\]\([^)]+\))/).map(part => {
 		: element('a', {href: link[2]}, link[1]);
 });
 
+/** Opens a dialog with the keyboard on the dialog itself. Otherwise the browser takes the first thing in it, and frames that. */
+export const openDialog = box => {
+	box.showModal();
+	box.focus({preventScroll: true});
+};
+
 /** One paragraph, or several if the data has a list of texts. */
 export const paragraphs = texts => [texts ?? []].flat().map(text => element('p', {}, words(text)));
 

@@ -1,6 +1,7 @@
-/* What holds the page is as high as --screens windows, and its view stays in sight that long. */
+/* What holds the page is as high as --screens windows, and its view stays in sight that long. On phones, 100vh is the window without the
+browser's bars. So the picture reaches the edge when they go away, and nothing changes its size when they do. */
 .hold { --open: 0; height: calc(var(--screens) * 100vh); }
-.view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 /* The picture always has the size of the window. Only the box around it grows: --open goes from 0 to 1, see motion.js. */
 .view { --high: min(76vh, var(--wide) * .5625); --left: calc(1 - var(--open)); }
 .view .film {
@@ -22,7 +23,7 @@
 	position: absolute;
 	z-index: 2;
 	left: calc((100vw - var(--wide)) / 2);
-	bottom: clamp(28px, 6vh, 64px);
+	bottom: calc(clamp(28px, 6vh, 64px) + 100vh - 100svh);
 	width: fit-content;
 	max-width: var(--wide);
 	padding: 10px 20px;

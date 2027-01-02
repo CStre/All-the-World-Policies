@@ -37,7 +37,7 @@ h1, h2, h3 {
 h1 { font-size: clamp(38px, 5vw, 68px); }
 h2 { font-size: clamp(28px, 3.4vw, 44px); }
 p { margin: 0; text-wrap: pretty; }
-main:focus { outline: 0; }
+main:focus, dialog:focus { outline: 0; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
 main > article:not(.on) { display: none; }
 
