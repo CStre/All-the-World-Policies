@@ -1,32 +1,33 @@
-// The large sections of the first page.
+// The sections that are more than cards. Each stands in a container of its own.
 import {element, paragraphs, picture} from './element.js';
-import {buildCard} from './card.js';
+import {buildCard, icon} from './card.js';
 import {film, still} from './flights.js';
 import {calm} from './calm.js';
 
-/** A section shows a flight or a picture. */
-export const shown = (section, now) => section.flight ? film(section.flight, now) : picture({...section.image, now});
+/** A flight: a rounded box that grows to the whole window, holds the page while it plays, and has a text for each of its moments. A calm
+page shows a picture for each text instead. */
+export const flying = (section, now) => calm
+	? element('div', {class: 'stills'}, (section.stops ?? [{}]).map((stop, i, all) =>
+		element('figure', {}, still(section.flight, all.length > 1 ? i + 1 : 2, now), stop.text && element('figcaption', {}, stop.text))))
+	: element('div', {class: 'hold', style: `--screens:${section.screens ?? 4}`}, element('div', {class: 'view'}, film(section.flight, now),
+		section.stops?.map(stop => element('p', {class: 'words', 'data-at': stop.at}, stop.text))));
 
-/** A picture from edge to edge, with words on it. */
-const scene = section => element('section', {class: 'scene'}, shown(section),
-	element('div', {class: 'arrives'}, element('h2', {}, section.title), paragraphs(section.text)));
+const head = section => element('div', {class: 'head arrives'}, element('h2', {}, section.title), paragraphs(section.text));
 
-/** A flight that holds the page while it goes on, with a text for each of its moments. A calm page shows a picture for each text. */
-const flight = section => calm
-	? element('section', {class: 'flight'}, element('h2', {}, section.title), section.stops.map((stop, i) =>
-		element('figure', {}, still(section.flight, i + 1), element('figcaption', {}, stop.text))))
-	: element('section', {class: 'flight hold', style: `--screens:${section.screens ?? 4}`}, element('div', {class: 'view'}, film(section.flight),
-		element('h2', {}, section.title), section.stops.map(stop => element('p', {class: 'words', 'data-at': stop.at}, stop.text))));
+const flight = section => element('section', {class: 'flight'}, head(section), flying(section));
 
 /** Words, a picture of the game, and cards below. */
-const choice = section => element('section', {class: 'choice'},
-	element('div', {class: 'arrives'}, element('h2', {}, section.title), paragraphs(section.text)),
-	element('div', {class: 'screen arrives'}, shown(section)),
+const choice = section => element('section', {class: 'choice'}, head(section),
+	element('div', {class: 'screen arrives'}, film(section.flight)),
 	element('div', {class: 'pair'}, section.cards.map(card => buildCard(card))));
 
 const facts = section => element('section', {class: 'facts'}, element('dl', {},
 	section.facts.map(fact => element('div', {class: 'arrives'}, element('dt', {}, fact.text), element('dd', {}, fact.number)))));
 
-const end = section => element('section', {class: 'end'}, picture(section.image), element('h2', {}, section.title), paragraphs(section.text));
+/** What the game can do, each with an icon, its name and a short description. */
+const features = section => element('section', {class: 'features'}, head(section), element('ul', {}, section.features.map(one =>
+	element('li', {class: 'feature'}, icon(one.icon), element('div', {}, element('h3', {}, one.title), paragraphs(one.text))))));
 
-export const LOOKS = {scene, flight, choice, facts, end};
+const end = section => element('section', {class: 'end'}, element('div', {class: 'arrives'}, picture(section.image), element('h2', {}, section.title), paragraphs(section.text)));
+
+export const LOOKS = {flight, choice, facts, features, end};

@@ -13,7 +13,7 @@ export const buildCard = (card, title = 'h3') => {
 };
 
 // The picture is a stencil, so that it gets the color that fits its card.
-const icon = file => {
+export const icon = file => {
 	if (!file) return;
 	const made = element('span', {class: 'icon', 'aria-hidden': true});
 	const stencil = `url("${new URL(`images/icons/${file}`, document.baseURI)}")`;

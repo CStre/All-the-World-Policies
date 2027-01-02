@@ -20,7 +20,7 @@ about() { python3 -c "import json,sys; one=[x for x in json.load(open(sys.argv[1
 # record <flight> <name of the file> <size of the window> <size of the clip> <quality, where less is better> <1 for phones, or nothing> <most megabytes>
 record() {
 	rm -rf "$WORK/now"; mkdir "$WORK/now"
-	env FLIGHT="$1" PHONE="$6" FRAMES="$WORK/now" SIZE="$3" LEVEL="${LEVEL:-highest}" OUT="$WORK/last.jpg" \
+	env FLIGHT="$1" PHONE="$6" FRAMES="$WORK/now" SIZE="$3" LEVEL="${LEVEL:-highest}" SET="${SET-edges=4x,trees=all}" OUT="$WORK/last.jpg" \
 		"$GODOT" --path "$GAME" --audio-driver Dummy --fixed-fps 60 -s res://tools/website/record_flight.gd 2>&1 | grep -E "SCRIPT ERROR|Parse Error" || true
 	COUNT=$(ls "$WORK/now" | wc -l)
 	[ "$COUNT" -eq "$(about "$1" pictures)" ] || { echo "$2: only $COUNT pictures, nothing changed"; return 1; }
@@ -29,9 +29,9 @@ record() {
 	# Every sixth picture is a whole one, so the page can jump to any moment quickly. A clip that is too large is made again, a bit coarser.
 	CRF=$5
 	while :; do
-		"$FFMPEG" -v error -y -framerate 30 -i "$WORK/now/%04d.jpg" -vf "scale=$4:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -crf "$CRF" \
-			-g 6 -bf 0 -movflags +faststart -an "$TO/$2.mp4"
-		[ "$(wc -c < "$TO/$2.mp4")" -gt $(($7 * 1000000)) ] && [ "$CRF" -lt 32 ] || break
+		"$FFMPEG" -v error -y -framerate 30 -i "$WORK/now/%04d.jpg" -vf "scale=$4:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf "$CRF" \
+			-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -g 6 -bf 0 -movflags +faststart -an "$TO/$2.mp4"
+		[ "$(wc -c < "$TO/$2.mp4")" -gt $(($7 * 1000000)) ] && [ "$CRF" -lt 31 ] || break
 		CRF=$((CRF + 1))
 	done
 	N=0
@@ -43,6 +43,7 @@ record() {
 }
 
 for NAME in ${@:-$(names)}; do
-	record "$NAME" "$NAME" "${BIG:-2880x1620}" 1920:1080 "${QUALITY:-25}" "" "$([ "$NAME" = dive ] && echo 9 || echo 5)"
-	[ -z "$(about "$NAME" phone)" ] || record "$NAME" "${NAME}_phone" "${TALL:-1080x1920}" 720:1280 "${QUALITY:-26}" 1 4
+	case $NAME in dive) MOST=14 TALL_MOST=7 ;; seasons) MOST=11 TALL_MOST=6 ;; *) MOST=8 TALL_MOST=5 ;; esac
+	record "$NAME" "$NAME" "${BIG:-3456x1944}" 2560:1440 "${QUALITY:-24}" "" $MOST
+	[ -z "$(about "$NAME" phone)" ] || record "$NAME" "${NAME}_phone" "${TALL:-1080x1920}" 1080:1920 "${QUALITY:-25}" 1 $TALL_MOST
 done

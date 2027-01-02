@@ -46,7 +46,7 @@ server.listen(0, '127.0.0.1', async () => {
 			await page.waitForTimeout(1200);
 			for (const problem of await check(page)) tell(where, problem);
 			if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) tell(where, 'is wider than the window');
-			const films = await page.evaluate(() => [...document.querySelectorAll('article.on .film')].filter(film => film.flight && !film.querySelector('video.ready')).length);
+			const films = await page.evaluate(() => [...document.querySelectorAll('article.on .film')].filter(film => film.flight && !film.flight.clip).length);
 			if (films) tell(where, `${films} flights didn't play`);
 		}
 		where = `contact form, ${width} wide, ${colorScheme}`;

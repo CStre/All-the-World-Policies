@@ -2,14 +2,14 @@
 // the game as record/README.md says. Before a clip has loaded, and for people who ask for less motion, there are still pictures of it.
 import {element} from './element.js';
 import {calm} from './calm.js';
+import {openClip} from './clip.js';
 
 /** An upright screen gets a clip of its own, if there is one. */
 const UPRIGHT = '(max-aspect-ratio: 3/4)';
 /** How soon a clip is loaded, in heights of the window before it comes into sight. */
 const AHEAD = 1.2;
-/** How much of the way to where the page is now a clip goes in each frame. Less is smoother, and later. */
-const EASE = 0.16;
-const PICTURES_PER_SECOND = 30;
+/** How long a flight takes to catch up with the page, in milliseconds. Less is quicker, and more is smoother. */
+const CALM_DOWN = 90;
 
 /** One still picture of a flight. They are counted from 1. */
 export const still = (flight, number, now) => element('picture', {},
@@ -28,30 +28,29 @@ export const showFlight = (film, part) => {
 	const flight = film.flight;
 	if (!flight) return;
 	flight.goal = part;
-	if (!flight.clip) load(film);
-	else if (!flight.going) go(flight);
+	if (!flight.loading) load(film);
+	else if (flight.clip && !flight.going) go(flight);
 };
+
+/** Called for a flight that is far away. */
+export const restFlight = film => { if (film.flight?.clip && !film.flight.going) film.flight.clip.rest(); };
 
 /** Whether it is time to load the clip of something on the page. */
 export const isNear = box => box.width > 0 && box.bottom > -innerHeight * AHEAD && box.top < innerHeight * (1 + AHEAD);
 
 const load = async film => {
 	const flight = film.flight;
-	const clip = flight.clip = element('video', {muted: true, playsinline: true, preload: 'auto', 'aria-hidden': true, tabindex: -1});
-	clip.muted = true;
+	flight.loading = true;
 	try {
-		// The whole clip is here before it is shown, so that no jump has to wait for the network.
+		// The whole clip is here before it is shown, so that no picture has to wait for the network.
 		const reply = await fetch(`images/flights/${flight.name}${flight.phone && matchMedia(UPRIGHT).matches ? '_phone' : ''}.mp4`);
 		if (!reply.ok) throw new Error(`${flight.name}: ${reply.status}`);
-		clip.src = URL.createObjectURL(await reply.blob());
-		await new Promise((done, failed) => { clip.onloadeddata = done; clip.onerror = () => failed(clip.error); });
-		// Some phones only draw a clip that has been started once.
-		await clip.play().then(() => clip.pause(), () => {});
-		clip.addEventListener('seeked', () => clip.classList.add('ready'), {once: true});
-		film.append(clip);
+		const bytes = await reply.arrayBuffer(), canvas = element('canvas', {'aria-hidden': true});
+		flight.usePlayer = async () => { flight.clip = await openPlayer(bytes, film); };
+		flight.clip = await openClip(bytes, canvas).catch(() => undefined);
+		if (flight.clip) film.append(canvas);
+		else await flight.usePlayer();
 		flight.at = flight.goal;
-		flight.loaded = true;
-		jump(flight);
 		go(flight);
 	} catch (error) {
 		// The still picture stays.
@@ -59,24 +58,40 @@ const load = async film => {
 	}
 };
 
-const jump = flight => { flight.clip.currentTime = flight.at * (flight.clip.duration - 1 / PICTURES_PER_SECOND) + 0.5 / PICTURES_PER_SECOND; };
+/** The browser's own player, where single pictures can't be decoded. It does the same as openClip. */
+const openPlayer = async (bytes, film) => {
+	const player = element('video', {muted: true, playsinline: true, preload: 'auto', 'aria-hidden': true, tabindex: -1});
+	player.muted = true;
+	player.src = URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+	await new Promise((done, failed) => { player.onloadeddata = done; player.onerror = () => failed(player.error); });
+	// Some phones only draw a clip that has been started once.
+	await player.play().then(() => player.pause(), () => {});
+	film.querySelector('canvas')?.remove();
+	film.append(player);
+	const count = Math.round(player.duration * 30);
+	let wanted = 0;
+	const jump = () => { if (!player.seeking) player.currentTime = (wanted + 0.5) / 30; };
+	// The next jump waits for the last one to be drawn.
+	player.addEventListener('seeked', () => { if (Math.abs(player.currentTime - (wanted + 0.5) / 30) > 0.02) jump(); });
+	return {count, show(number) { wanted = number; jump(); return true; }, rest() {}};
+};
 
-/** Follows the page until it has caught up. The next jump waits for the last one to be drawn. */
+/** Follows the page until it has caught up. */
 const go = flight => {
-	if (!flight.loaded) return;
 	flight.going = true;
-	const step = () => {
+	let last;
+	const step = now => {
 		const left = flight.goal - flight.at;
-		if (Math.abs(left) < 0.0008) {
-			flight.at = flight.goal;
-			if (flight.clip.seeking) return requestAnimationFrame(step);
-			jump(flight);
+		flight.at = Math.abs(left) < 0.0004 ? flight.goal : flight.at + left * (1 - Math.exp(-Math.min(now - (last ?? now - 16), 64) / CALM_DOWN));
+		last = now;
+		const works = flight.clip.show(Math.round(flight.at * (flight.clip.count - 1)));
+		if (!works) {
+			flight.clip.rest();
+			flight.clip = undefined;
 			flight.going = false;
-			return;
-		}
-		flight.at += left * EASE;
-		if (!flight.clip.seeking) jump(flight);
-		requestAnimationFrame(step);
+			flight.usePlayer().then(() => go(flight), console.warn);
+		} else if (flight.at === flight.goal) flight.going = false;
+		else requestAnimationFrame(step);
 	};
 	requestAnimationFrame(step);
 };

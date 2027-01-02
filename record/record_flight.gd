@@ -5,11 +5,12 @@ extends "res://tools/check/take_picture.gd"
 ## FRAMES  the folder for the pictures
 ## EVERY   records only every so many pictures, for a quick look
 
+const Graphics := preload("res://app/settings/graphics.gd")
 const WorldPlan := preload("res://rules/worlds/world_plan.gd")
 const Seasons := preload("res://map/sky/seasons.gd")
 
 ## How much time passes in the game from one picture to the next, in frames. What comes up on the way needs a moment to do so.
-const PACE := 3
+const PACE := 2
 ## The view is as wide as this in flights.json, and 16:9. A window of another size shows the same part of the map, and an upright one for
 ## phones shows the middle of it.
 const WIDTH := 1440.0
@@ -33,6 +34,10 @@ func _initialize() -> void:
 
 
 func _open(main: Node, _what: String) -> void:
+	# Every dot of the window, also where the level would draw fewer. SET in record_flights.sh can't say this, because it reads 100 as a number.
+	if _asked("LEVEL", "") == "highest":
+		Settings.choose("resolution", "100")
+		Graphics.draw_with(root, 1.0)
 	var plan := WorldPlan.new()
 	plan.title = "-"
 	plan.play_as(_flight.get("home", "BRA"))

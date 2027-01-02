@@ -3,6 +3,7 @@
 	"title": "Take on the world.",
 	"text": "A strategy game for the Mac, on one living map of the Earth.",
 	"cover": {
+		"screens": 2.8,
 		"flight": {
 			"name": "istanbul",
 			"phone": true,
@@ -13,7 +14,8 @@
 		{
 			"look": "flight",
 			"title": "One living map.",
-			"screens": 5,
+			"text": "Fly from space down to the streets, without a single cut.",
+			"screens": 5.6,
 			"flight": {
 				"name": "dive",
 				"phone": true,
@@ -58,7 +60,8 @@
 		{
 			"look": "flight",
 			"title": "The seasons change. So does the map.",
-			"screens": 4,
+			"text": "The land, the light and the weather never stand still.",
+			"screens": 5.2,
 			"flight": {
 				"name": "seasons",
 				"phone": true,
@@ -105,9 +108,10 @@
 			]
 		},
 		{
-			"look": "scene",
+			"look": "flight",
 			"title": "Or build a world of your own.",
 			"text": "Decide who holds what and who is friends with whom, then play in it.",
+			"screens": 2.8,
 			"flight": {
 				"name": "rio",
 				"phone": true,

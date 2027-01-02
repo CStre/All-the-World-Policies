@@ -4,26 +4,89 @@
 	"text": "We want as many people as possible to be able to play.",
 	"sections": [
 		{
-			"cards": [
+			"look": "features",
+			"title": "To see and read",
+			"features": [
 				{
-					"title": "Play with the keyboard alone",
-					"text": "Everything can be done without a mouse. All keys are listed in Settings, under Controls.",
-					"width": "half",
-					"color": "blue",
-					"keys": [
-						"W",
-						"A",
-						"S",
-						"D",
-						"Space",
-						"N",
-						"V"
-					]
+					"icon": "text_size.svg",
+					"title": "Larger text and buttons",
+					"text": "Make text, buttons and boxes up to 60% larger, as far as the window has room."
 				},
+				{
+					"icon": "contrast.svg",
+					"title": "Stronger contrast",
+					"text": "Boxes become dark and solid, so that nothing shines through behind the words."
+				},
+				{
+					"icon": "symbols.svg",
+					"title": "More than color",
+					"text": "Symbols on the map say the same as the colors do."
+				},
+				{
+					"icon": "dark_map.svg",
+					"title": "Dark map",
+					"text": "Keep the map at night all the time, for eyes that don’t like bright light."
+				},
+				{
+					"icon": "less_motion.svg",
+					"title": "Less motion",
+					"text": "The view jumps instead of flying, and the sea and the sky keep still."
+				},
+				{
+					"icon": "screen_reader.svg",
+					"title": "VoiceOver",
+					"text": "VoiceOver reads the buttons and every country on the map."
+				}
+			]
+		},
+		{
+			"look": "features",
+			"title": "To hear",
+			"features": [
+				{
+					"icon": "sound_text.svg",
+					"title": "Text for sounds",
+					"text": "A line near the bottom says what is heard, from thunder to a cheering crowd."
+				},
+				{
+					"icon": "descriptions.svg",
+					"title": "Spoken descriptions",
+					"text": "A voice tells of battles, nights, news and letters as they happen."
+				}
+			]
+		},
+		{
+			"look": "features",
+			"title": "To play your way",
+			"features": [
+				{
+					"icon": "keyboard.svg",
+					"title": "Keyboard alone",
+					"text": "Everything can be done without a mouse. Settings lists all keys."
+				},
+				{
+					"icon": "controller.svg",
+					"title": "Game controllers",
+					"text": "Play the whole game with a controller, menus and tutorial included."
+				},
+				{
+					"icon": "no_hurry.svg",
+					"title": "No hurry",
+					"text": "Your turn lasts as long as you like. No clock is running."
+				},
+				{
+					"icon": "in_step.svg",
+					"title": "In step with your Mac",
+					"text": "Motion, contrast, symbols, text for sounds and spoken descriptions can follow the settings of your Mac. You can also switch each of them in the game."
+				}
+			]
+		},
+		{
+			"cards": [
 				{
 					"title": "15 languages",
 					"text": "Change the language at any time in Settings.",
-					"width": "half",
+					"width": "full",
 					"languages": [
 						{
 							"code": "en",
@@ -85,7 +148,8 @@
 							"code": "tr",
 							"name": "Türkçe"
 						}
-					]
+					],
+					"centered": true
 				},
 				{
 					"title": "Tell us what you need",
