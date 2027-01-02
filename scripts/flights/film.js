@@ -91,6 +91,9 @@ const go = flight => {
 	const step = now => {
 		const left = flight.goal - flight.at, time = Math.min(now - (last ?? now - 16), 64);
 		flight.at = Math.abs(left) < 0.0004 ? flight.goal : flight.at + left * (1 - Math.exp(-time / CALM_DOWN));
+		const most = (flight.fastest ?? Infinity) * time / 1000 / (flight.clip.count - 1), from = flight.before ?? flight.at;
+		flight.at = Math.min(from + most, Math.max(from - most, flight.at));
+		flight.before = flight.at;
 		last = now;
 		const works = flight.clip.show(Math.round(flight.at * (flight.clip.count - 1)));
 		if (!works) {

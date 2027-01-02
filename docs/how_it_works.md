@@ -43,7 +43,7 @@ A flight in a box that doesn't grow, as in `choice`, goes on while it crosses th
 
 **Why the page decodes pictures itself:** the browser's own player is made for playing forward. Asked to go back, some browsers show nothing until the scrolling stops. So `clip.js` takes the clip apart, decodes the pictures around the one that is needed (`VideoDecoder`), and draws them on a canvas, in both directions alike. Where a browser can't do that, or it takes too long, `film.js` uses the player after all.
 
-**Two clips for each flight:** `dive_fine.mp4` is 2560 × 1440 in HEVC, which needs half the space for the same quality, and `dive.mp4` 1920 × 1080 in H.264, which every browser knows. A browser loads only one of them. Someone who scrolls past all six loads about 78 MB on a computer and 53 MB on a phone.
+**Two clips for each flight:** `dive_fine.mp4` is 2560 × 1440 in HEVC, which needs half the space for the same quality, and `dive.mp4` 1920 × 1080 in H.264, which every browser knows. A browser loads only one of them. Someone who scrolls past all ten loads about 84 MB on a computer and 56 MB on a phone. So before you add one, think about which to leave out.
 
 **Every twelfth picture of a clip is a whole one,** and the others build on it. So at most twelve have to be decoded to show any of them. Fewer whole ones would stutter, and more would make the clip larger. Three such groups stay in memory for the flight in sight, and none for the others.
 

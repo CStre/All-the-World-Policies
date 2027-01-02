@@ -115,12 +115,12 @@
 		{
 			"look": "flight",
 			"title": "Climb to the roof of the world.",
-			"text": "The mountains of Nepal rise from real heights, above the plains of India.",
+			"text": "Snowy ridges stand above Kathmandu, shaped by the real heights of the land.",
 			"screens": 3,
 			"flight": {
 				"name": "nepal",
 				"phone": true,
-				"alt": "The snowy mountains of Nepal in the game, in morning light"
+				"alt": "A snowy ridge of Nepal in the game at sunrise, with Kathmandu in front of it"
 			}
 		},
 		{
@@ -131,7 +131,7 @@
 			"flight": {
 				"name": "panama",
 				"phone": true,
-				"alt": "Ships in the Panama Canal in the game, between green hills"
+				"alt": "Three large ships pass through the Panama Canal in the game"
 			}
 		},
 		{
@@ -176,22 +176,23 @@
 			"look": "flight",
 			"title": "Watch a storm go by.",
 			"text": "Weather drifts over the map, with rain below the clouds and lightning in them.",
-			"screens": 3,
+			"screens": 4,
 			"flight": {
 				"name": "storm",
 				"phone": true,
-				"alt": "A thunderstorm in the game, seen from the side, with rain and lightning"
+				"alt": "A thunderstorm in the game, seen from the side, with rain and lightning",
+				"fastest": 40
 			}
 		},
 		{
 			"look": "flight",
 			"title": "Stay until the lights come on.",
-			"text": "Afternoon turns to evening, and evening to night.",
+			"text": "New York, from a summer’s day to a winter’s night.",
 			"screens": 3,
 			"flight": {
 				"name": "newyork",
 				"phone": true,
-				"alt": "New York in the game, from an autumn afternoon to a night full of lit windows"
+				"alt": "New York in the game, from a summer’s day to a snowy night full of lit windows"
 			}
 		},
 		{
