@@ -114,7 +114,7 @@
 		},
 		{
 			"look": "flight",
-			"title": "Climb to the roof of the world.",
+			"title": "Follow the roof of the world.",
 			"text": "Snowy ridges stand above Kathmandu, shaped by the real heights of the land.",
 			"screens": 3,
 			"flight": {
@@ -187,12 +187,12 @@
 		{
 			"look": "flight",
 			"title": "Stay until the lights come on.",
-			"text": "New York, from a summer’s day to a winter’s night.",
+			"text": "New York, from an autumn afternoon into the night.",
 			"screens": 3,
 			"flight": {
 				"name": "newyork",
 				"phone": true,
-				"alt": "New York in the game, from a summer’s day to a snowy night full of lit windows"
+				"alt": "New York in the game, from an autumn afternoon to a night full of lit windows, with the Statue of Liberty in front of Manhattan"
 			}
 		},
 		{

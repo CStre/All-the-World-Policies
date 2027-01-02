@@ -14,7 +14,7 @@ https://cstre.github.io/All-the-World-Policies/ shows the game and holds the pag
 
 | Folder | What is in it |
 | --- | --- |
-| `index.html` | nearly empty: it loads the styles and `scripts/main.js` |
+| `index.html` | nearly empty: it loads the styles and `scripts/main.js`, and says what a shared link shows |
 | `data/` | all texts. `site.json`: the name, the pages in the order of their tabs, the end of the page. `contact.json`: the contact form. `pages/`: a file for each page. `change_log.json`: a copy of the game's |
 | `images/` | the icon of the game and of the tab. `icons/`: the small ones on cards. `flights/`: clips and stills from the game. `scenes/`: pictures from the App Store |
 | `fonts/` | Fredoka, Nunito and Pacifico, under the SIL Open Font License 1.1, with only the letters that this website needs |
