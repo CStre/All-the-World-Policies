@@ -2,7 +2,9 @@
 
 Everything that visitors read is in `data/`, as JSON. A missing comma breaks the whole website, so open the page once before you push.
 
-**The website is in British English:** colour, licence, organisation, 31 December 2026. The game and its store pages are in American English, and so are names in the code, such as `color`.
+**The website is in British English:** colour, licence, organisation, 31 December 2026. So are the game and its store pages. Only names in the code, such as `color`, and names of others, such as MIT License, are American.
+
+**In January,** put the new year into `© 2026–2027` in `data/site.json` and `data/pages/copyright.json`. The website began in 2026.
 
 In any text, `[words](https://example.com)` is a link, `[words](#privacy)` leads to a page, and `[words](#write)` opens the contact form.
 
