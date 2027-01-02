@@ -225,22 +225,22 @@
 				{
 					"icon": "laptop.svg",
 					"title": "macOS",
-					"text": "On the Mac, with a mouse, a trackpad, the keyboard or a game controller."
+					"text": "On Macs with macOS 13 and newer, with a mouse, a trackpad, the keyboard or a game controller."
 				},
 				{
 					"icon": "phone.svg",
 					"title": "iOS",
-					"text": "On iPhone, by touch or with a game controller."
+					"text": "On iPhone 15 Pro and newer, by touch or with a game controller."
 				},
 				{
 					"icon": "tablet.svg",
 					"title": "iPadOS",
-					"text": "On iPad, by touch or with a game controller."
+					"text": "On iPads with an M1 chip and newer, by touch or with a game controller."
 				},
 				{
 					"icon": "television.svg",
 					"title": "tvOS",
-					"text": "On Apple TV, with a game controller."
+					"text": "On Apple TV 4K from 2021 and newer, with a game controller."
 				}
 			]
 		},
