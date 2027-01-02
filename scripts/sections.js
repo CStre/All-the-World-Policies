@@ -2,6 +2,7 @@
 import {element, paragraphs, picture} from './element.js';
 import {buildCard, icon} from './card.js';
 import {film, still} from './flights.js';
+import {changes} from './change_log.js';
 import {calm} from './calm.js';
 
 /** A flight: a rounded box that grows to the whole window, holds the page while it plays, and has a text for each of its moments. A calm
@@ -30,4 +31,13 @@ const features = section => element('section', {class: 'features'}, head(section
 
 const end = section => element('section', {class: 'end'}, element('div', {class: 'arrives'}, picture(section.image), element('h2', {}, section.title), paragraphs(section.text)));
 
-export const LOOKS = {flight, choice, facts, features, end};
+/** A few sentences that stand for themselves, such as the mission. */
+const words = section => element('section', {class: 'saying'}, element('div', {class: 'arrives'}, element('h2', {}, section.title), paragraphs(section.text)));
+
+const gallery = section => element('section', {class: 'gallery'}, head(section), element('ul', {}, section.pictures.map(one =>
+	element('li', {class: 'arrives'}, picture(one.image), element('div', {}, element('h3', {}, one.title), paragraphs(one.text))))));
+
+const platforms = section => element('section', {class: 'platforms'}, head(section), element('ul', {}, section.platforms.map(one =>
+	element('li', {class: 'arrives'}, icon(one.icon), element('h3', {}, one.title), paragraphs(one.text)))));
+
+export const LOOKS = {flight, choice, facts, features, words, gallery, platforms, changes, end};

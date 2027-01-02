@@ -16,7 +16,7 @@
 		},
 		{
 			"title": "What it shows",
-			"note": "All the World is a strategy game, like a board game on a map of the Earth. Last updated on December 31, 2026.",
+			"note": "All the World is a strategy game, like a board game on a map of the Earth. Last updated on 31 December 2026.",
 			"cards": [
 				{
 					"title": "Toy-like battles",
@@ -35,7 +35,7 @@
 				},
 				{
 					"title": "Losing",
-					"text": "A match can be lost, and the player can start again right away. Nothing pushes them to come back: no daily rewards and no timers.",
+					"text": "A match can be lost, and the player can start again straight away. Nothing pushes them to come back: no daily rewards and no timers.",
 					"width": "half"
 				}
 			]

@@ -1,16 +1,32 @@
-/* A floating bar in the colors of the one in the game, with the chosen page in yellow like "Your turn". */
-header { position: fixed; z-index: 5; inset: 12px 0 auto; padding-inline: 16px; pointer-events: none; }
+/* A floating bar of glass, with the chosen page in yellow like "Your turn" in the game. The glass is dark enough for white words on any picture. */
+:root { --glass: #0b2c44b8; --blur: blur(22px) saturate(1.7); --rim: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #ffffff1f; }
+header { position: fixed; z-index: 5; inset: 14px 0 auto; padding-inline: 16px; display: grid; justify-content: center; pointer-events: none; }
 header > div {
-	max-width: 1060px; margin: auto; padding: 6px 8px 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-	border-radius: 30px; background: var(--sea); box-shadow: inset 0 0 0 1.5px #7fdcff40, 0 10px 34px #071c2c55; pointer-events: auto;
+	padding: 6px 7px 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 22px; border-radius: 999px;
+	background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--rim), 0 12px 40px #071c2c47; pointer-events: auto;
 }
-.name { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--cream); font: 400 22px/1.5 Pacifico, cursive; text-decoration: none; white-space: nowrap; }
+.name { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; font: 400 21px/1.5 Pacifico, cursive; text-decoration: none; white-space: nowrap; }
 .name img { width: 34px; height: 34px; }
-nav { display: flex; gap: 2px; }
-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 22px; color: #cfe6f0; font-size: 16px; text-decoration: none; }
-nav a:hover { color: #fff; background: #ffffff14; }
-nav a[aria-current] { background: var(--sun); color: var(--deep); }
-.menu { display: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--sun); color: var(--deep); font: 500 17px Fredoka, sans-serif; cursor: pointer; }
+header nav { display: flex; gap: 2px; }
+header nav a { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 999px; color: #fff; font-size: 16px; text-decoration: none; transition: background .2s; }
+header nav a:hover { background: #ffffff1f; }
+nav a[aria-current], header nav a[aria-current]:hover { background: var(--sun); color: var(--deep); }
+.menu, .shut { place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; cursor: pointer; }
+.menu { display: none; }
+.menu svg, .shut svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* On phones and small tablets, the pages are in a menu that comes in from the side. */
+.side { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(320px, 84vw); height: 100%; max-width: none; max-height: none; padding: 14px 16px 28px; border: 0; border-radius: 30px 0 0 30px; overflow-y: auto; background: #0b2c44e0; -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--rim), -12px 0 60px #071c2c66; color: #fff; }
+.side::backdrop { background: #071c2c80; }
+.side .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.shut { display: grid; }
+.side nav { display: grid; gap: 4px; }
+.side nav a { display: flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 26px; color: #fff; font: 500 19px Fredoka, sans-serif; text-decoration: none; }
+.side nav a:hover { background: #ffffff1f; }
+.side nav a[aria-current] { background: var(--sun); color: var(--deep); }
+.moves .side { transform: translateX(104%); transition: transform .34s cubic-bezier(.22, .9, .3, 1), display .34s allow-discrete, overlay .34s allow-discrete; }
+.moves .side[open] { transform: none; }
+@starting-style { .moves .side[open] { transform: translateX(104%); } }
 
 footer { background: var(--deep); color: #bcd8e6; padding: clamp(48px, 7vw, 88px) 20px 48px; text-align: center; }
 footer > div { max-width: 760px; margin: auto; }
@@ -20,10 +36,11 @@ footer ul a { display: flex; align-items: center; min-height: 44px; padding: 0 1
 footer ul a:hover { color: #fff; text-decoration: underline; }
 footer .small { color: #8fb2c4; margin-top: 12px; }
 
-@media (max-width: 860px) {
-	header > div { flex-wrap: wrap; }
-	.menu { display: block; }
-	nav { display: none; width: 100%; max-height: calc(100vh - 90px); overflow-y: auto; flex-direction: column; padding-bottom: 8px; }
-	nav.open { display: flex; }
-	nav a { font-size: 18px; }
+@media (max-width: 960px) {
+	header { justify-content: stretch; }
+	.menu { display: grid; }
+	header nav { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+	header > div, .side { background: var(--sea); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

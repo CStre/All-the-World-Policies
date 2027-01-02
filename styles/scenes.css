@@ -1,6 +1,6 @@
 /* The sections of the first page. Each one stands in a container as wide as --wide, and only a flight grows beyond it. */
 :root { --wide: min(1120px, 100vw - 40px); --round: clamp(20px, 2.4vw, 32px); }
-.flight, .choice, .facts, .features { padding-top: clamp(64px, 8vw, 112px); }
+.flight, .choice, .facts, .features, .gallery, .platforms { padding-top: clamp(64px, 8vw, 112px); }
 .head { width: var(--wide); margin-inline: auto; text-align: center; }
 .head p { margin: 12px auto 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--quiet); }
 
@@ -49,6 +49,23 @@
 .end img { width: clamp(88px, 9vw, 120px); height: auto; margin: 0 auto 22px; }
 .end p { margin: 12px auto 0; max-width: 30em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--quiet); }
 
+/* The mission: one large sentence, and a quiet one below it. */
+.saying { padding-top: clamp(72px, 10vw, 144px); }
+.saying > div { width: min(860px, 100% - 40px); margin: auto; text-align: center; }
+.saying h2 { font-size: clamp(28px, 3.8vw, 50px); line-height: 1.16; }
+.saying p { margin: 20px auto 0; max-width: 34em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--quiet); }
+
+.gallery ul, .platforms ul { width: var(--wide); margin: clamp(24px, 4vh, 40px) auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.gallery li { border-radius: var(--round); overflow: hidden; background: var(--soft); }
+.gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.gallery li > div { padding: 22px 26px 28px; }
+.gallery h3, .platforms h3 { font-size: 21px; line-height: 1.25; }
+.gallery p, .platforms p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--quiet); }
+
+.platforms ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.platforms li { padding: 28px 22px; border-radius: 26px; background: var(--soft); text-align: center; }
+.platforms .icon { width: 56px; height: 56px; margin: 0 auto 14px; }
+
 /* An upright screen gets an upright box. */
 @media (max-aspect-ratio: 3/4) {
 	.view { --high: 72vh; }
@@ -56,6 +73,8 @@
 	.stills img { aspect-ratio: 4 / 5; }
 }
 @media (max-width: 760px) {
-	.pair, .features ul { grid-template-columns: minmax(0, 1fr); }
+	.pair, .features ul, .gallery ul { grid-template-columns: minmax(0, 1fr); }
 	.facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.platforms ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.platforms li { padding: 22px 14px; }
 }

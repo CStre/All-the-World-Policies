@@ -1,15 +1,28 @@
-// The bar at the top, which looks like the one in the game, and the end of the page.
+// The floating bar at the top, the menu at the side for small screens, and the end of the page.
 import {element} from './element.js';
 
+const LINES = 'M4 7.5h16M4 12h16M4 16.5h16', CROSS = 'M6 6l12 12M18 6L6 18';
+
+const roundButton = (looks, label, shape) => {
+	const made = element('button', {class: looks, type: 'button', 'aria-label': label});
+	made.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shape}"/></svg>`;
+	return made;
+};
+
+const links = (pages, label) => element('nav', {'aria-label': label}, pages.map(page => element('a', {href: `#${page.id}`}, page.tab)));
+
+const name = (site, pages) => element('a', {class: 'name', href: `#${pages[0].id}`}, element('img', {src: `images/${site.icon}`, alt: ''}), site.name);
+
+/** The bar, and the menu that its button opens. The browser keeps the keyboard inside the menu, and Escape closes it. */
 export const buildHeader = (site, pages) => {
-	const tabs = element('nav', {id: 'tabs', 'aria-label': 'Pages'}, pages.map(page => element('a', {href: `#${page.id}`}, page.tab)));
-	const menu = element('button', {class: 'menu', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'tabs'}, 'Menu');
-	const open = yes => { tabs.classList.toggle('open', yes); menu.setAttribute('aria-expanded', yes); };
-	menu.addEventListener('click', () => open(!tabs.classList.contains('open')));
-	tabs.addEventListener('click', () => open(false));
-	addEventListener('keydown', event => { if (event.key === 'Escape' && tabs.classList.contains('open')) { open(false); menu.focus(); } });
-	return element('header', {}, element('div', {},
-		element('a', {class: 'name', href: `#${pages[0].id}`}, element('img', {src: `images/${site.icon}`, alt: ''}), site.name), menu, tabs));
+	const menu = roundButton('menu', 'Menu', LINES), shut = roundButton('shut', 'Close', CROSS);
+	const side = element('dialog', {class: 'side', 'aria-label': 'Menu'}, element('div', {class: 'top'}, name(site, pages), shut), links(pages, 'Pages in the menu'));
+	menu.setAttribute('aria-haspopup', 'dialog');
+	menu.addEventListener('click', () => side.showModal());
+	// A click on a page, on the cross or beside the menu closes it.
+	side.addEventListener('click', event => { if (event.target === side && event.clientX < side.offsetLeft || event.target.closest('a,.shut')) side.close(); });
+	matchMedia('(min-width:961px)').addEventListener('change', () => side.close());
+	return [element('header', {}, element('div', {}, name(site, pages), links(pages, 'Pages'), menu)), side];
 };
 
 export const buildFooter = (site, pages) => element('footer', {}, element('div', {},

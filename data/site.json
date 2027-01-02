@@ -3,12 +3,13 @@
 	"icon": "icon.webp",
 	"pages": [
 		"game",
-		"privacy",
+		"changes",
 		"support",
-		"age",
 		"accessibility",
+		"age",
+		"privacy",
 		"copyright"
 	],
 	"footer": "© 2026 Collin Streitman",
-	"notice": "Mac and Game Center are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. All the World is an independent game. Apple didn’t make this website and doesn’t sponsor or endorse it."
+	"notice": "Apple TV, iPad, iPadOS, iPhone, Mac, macOS, tvOS and Game Center are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under licence. All the World is an independent game. Apple didn’t make this website and doesn’t sponsor or endorse it."
 }

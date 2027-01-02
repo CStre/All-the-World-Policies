@@ -1,16 +1,21 @@
 {
 	"tab": "Game",
 	"title": "Take on the world.",
-	"text": "A strategy game for the Mac, on one living map of the Earth.",
+	"text": "A strategy game on one living map of the Earth.",
 	"cover": {
 		"screens": 2.8,
 		"flight": {
-			"name": "istanbul",
+			"name": "japan",
 			"phone": true,
-			"alt": "Istanbul in the game, between two seas, with ships on the sunlit water"
+			"alt": "Kyoto in the game in spring, with a temple and a pagoda among cherry trees in blossom"
 		}
 	},
 	"sections": [
+		{
+			"look": "words",
+			"title": "Our mission is to make a strategy game as beautiful as the world it’s played on.",
+			"text": "Plan with realistic depth or simply explore the Earth’s natural beauty, in the way and at the pace you choose. All the World is made to relax you and keep you curious."
+		},
 		{
 			"look": "flight",
 			"title": "One living map.",
@@ -109,19 +114,95 @@
 		},
 		{
 			"look": "flight",
-			"title": "Or build a world of your own.",
-			"text": "Decide who holds what and who is friends with whom, then play in it.",
-			"screens": 2.8,
+			"title": "Some nights are for looking.",
+			"text": "Stay a while. No clock is running.",
+			"screens": 3.2,
 			"flight": {
-				"name": "rio",
+				"name": "london",
 				"phone": true,
-				"alt": "Rio de Janeiro in the game at sunset"
+				"alt": "London in the game on a winter night, with lit windows and falling snow"
 			}
+		},
+		{
+			"look": "gallery",
+			"title": "A world that answers.",
+			"pictures": [
+				{
+					"image": {
+						"file": "scenes/letter.webp",
+						"alt": "A letter in the game: an alliance led by Spain asks France to join"
+					},
+					"title": "Letters from everywhere",
+					"text": "Other countries write to you. Some are kind, and some threaten war."
+				},
+				{
+					"image": {
+						"file": "scenes/sea.webp",
+						"alt": "Ships of the United Kingdom fire at the coast of Norway in the game"
+					},
+					"title": "Battles at sea",
+					"text": "Ships carry your troops to other coasts, past real straits."
+				},
+				{
+					"image": {
+						"file": "scenes/builder.webp",
+						"alt": "The world builder of the game, with two alliances on the map"
+					},
+					"title": "A world of your own",
+					"text": "Decide who holds what and who is friends with whom, then play in it."
+				},
+				{
+					"image": {
+						"file": "scenes/badges.webp",
+						"alt": "The achievements in the game, each with its badge"
+					},
+					"title": "250 achievements",
+					"text": "Each has a badge of its own."
+				}
+			]
+		},
+		{
+			"look": "flight",
+			"title": "Find the quiet places.",
+			"text": "Far from every front, the northern lights move over frozen ponds.",
+			"screens": 3.2,
+			"flight": {
+				"name": "aurora",
+				"phone": true,
+				"alt": "Northern lights in the game over snowy land with frozen ponds"
+			}
+		},
+		{
+			"look": "platforms",
+			"title": "One world, every screen.",
+			"text": "All the World is being made for four platforms, and is being tested on them before the release.",
+			"platforms": [
+				{
+					"icon": "laptop.svg",
+					"title": "macOS",
+					"text": "On the Mac, with a mouse, a trackpad, the keyboard or a game controller."
+				},
+				{
+					"icon": "phone.svg",
+					"title": "iOS",
+					"text": "On iPhone, by touch or with a game controller."
+				},
+				{
+					"icon": "tablet.svg",
+					"title": "iPadOS",
+					"text": "On iPad, by touch or with a game controller."
+				},
+				{
+					"icon": "television.svg",
+					"title": "tvOS",
+					"text": "On Apple TV, with a game controller."
+				}
+			]
 		},
 		{
 			"look": "end",
 			"title": "Your turn.",
-			"text": "All the World plays offline on your Mac, with no ads and no in-app purchases.",
+			"text": "All the World plays offline, with no ads and no in-app purchases.",
 			"image": {
 				"file": "icon.webp",
 				"alt": "The icon of the game: a toy Earth with clouds"

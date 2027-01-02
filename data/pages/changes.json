@@ -1,0 +1,11 @@
+{
+	"tab": "Changes",
+	"title": "What’s new.",
+	"text": "Everything that was added, improved and fixed in All the World, version by version.",
+	"sections": [
+		{
+			"look": "changes",
+			"from": "change_log"
+		}
+	]
+}

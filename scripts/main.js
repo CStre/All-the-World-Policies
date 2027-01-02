@@ -15,9 +15,11 @@ const read = async file => {
 try {
 	const [site, contact] = await Promise.all([read('site'), read('contact')]);
 	const pages = await Promise.all(site.pages.map(async id => ({id, ...await read(`pages/${id}`)})));
+	// A section can have its content in a file of its own, which a script wrote.
+	for (const section of pages.flatMap(page => page.sections)) if (section.from) section.list = await read(section.from);
 	document.body.append(
 		element('a', {class: 'skip', href: '#main'}, 'Skip to the text'),
-		buildHeader(site, pages),
+		...buildHeader(site, pages),
 		element('main', {id: 'main', tabindex: -1}, pages.map(buildPage)),
 		buildFooter(site, pages),
 		buildContact(contact));
