@@ -13,7 +13,7 @@ CODE = ('.js', '.css', '.py', '.sh')
 # One file for each thing of a kind, and the main folder.
 MAY_BE_FULL = ('images/flights', 'images/icons', 'data/pages')
 # What the documentation names, but is in the game or comes from a tool.
-ELSEWHERE = re.compile(r'^(tools/scenes|data/words|docs/versions\.md|node_modules|scenes\.json)')
+ELSEWHERE = re.compile(r'^(tools/scenes|data/words|docs/versions\.md|node_modules|scenes\.json|app-store/)')
 
 asked = ['git', '-C', ROOT, 'ls-files', '--cached', '--others', '--exclude-standard']
 listed = subprocess.run(asked, capture_output=True, text=True, check=True)
