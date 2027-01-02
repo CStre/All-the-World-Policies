@@ -1,3 +1,11 @@
-node_modules/
-package-lock.json
+# Only what the website shows is on GitHub. Everything else stays on the owner's computer.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/data/
+!/fonts/
+!/images/
+!/scripts/
+!/styles/
 .DS_Store

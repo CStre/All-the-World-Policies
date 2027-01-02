@@ -1,4 +1,4 @@
-// The change log. Its content comes from the game, see tools/take_change_log.py.
+// The change log. Its content comes from the game, so nobody edits data/change_log.json by hand.
 import {element} from '../element.js';
 
 const NAMES = {added: 'Added', improved: 'Improved', fixed: 'Fixed', removed: 'Removed'};

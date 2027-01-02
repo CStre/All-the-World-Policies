@@ -1,4 +1,4 @@
-// One card. README.md lists everything that a card can have.
+// One card. Its parts come from the files in data/pages/.
 import {element, paragraphs, writeButton} from './element.js';
 
 const WIDTHS = {third: 'third', half: 'half', 'two thirds': 'big wideish', full: 'full'};

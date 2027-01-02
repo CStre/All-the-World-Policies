@@ -18,11 +18,14 @@ It can't judge everything. Look yourself at how it looks, at words on pictures, 
 ## Publishing
 GitHub Pages serves the branch `main` as it is. `.nojekyll` keeps it from changing anything.
 
-1. Work on a branch and push it.
-2. Test it, and show it to the owner if it's more than a text.
-3. Merge it into `main` and push. A minute or two later it's live. Reload with an empty cache, because browsers keep files for ten minutes.
+1. Work on `main`. There are no other branches, because the owner wants everything there directly.
+2. Test it before you push, and show it to the owner if it's more than a text. Pictures of the page are enough.
+3. Push `main`. A minute or two later it's live. Reload with an empty cache, because browsers keep files for ten minutes.
 
 **To go back:** `git revert` the commit on `main` and push. Earlier looks: `34a8d17` is the one before the flights, `4596ffd` the one with flights from edge to edge, and `f125ca3` the first one with containers. `git checkout 34a8d17 -- .` brings its files back.
+
+## What is not on GitHub
+`.gitignore` lets through only what visitors load: `index.html`, `data/`, `fonts/`, `images/`, `scripts/` and `styles/`. Everything else is in two places: in the owner's folder of this website, and in the files of the project, in `app-store/website/local/`, for work that doesn't happen on that Mac. To work elsewhere, clone the repository and copy that folder's contents into it. **After changing one of these files, change it in both places.** Git can't bring it back. Until January 2, 2027 they were on GitHub, so the history still has them as they were then.
 
 ## Good to know
 - GitHub allows 100 MB for a file and about 1 GB for a website. Every new recording stays in the history, about 130 MB each time. So record when the game has visibly changed, not for every version.

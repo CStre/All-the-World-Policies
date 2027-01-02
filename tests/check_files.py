@@ -18,6 +18,9 @@ ELSEWHERE = re.compile(r'^(tools/scenes|data/words|docs/versions\.md|node_module
 asked = ['git', '-C', ROOT, 'ls-files', '--cached', '--others', '--exclude-standard']
 listed = subprocess.run(asked, capture_output=True, text=True, check=True)
 files = sorted(one for one in set(listed.stdout.split('\n')) if one and (ROOT / one).exists())
+# These stay on the owner's computer, so Git doesn't name them.
+local = [ROOT / 'README.md', ROOT / 'CLAUDE.md', *(one for part in ('docs', 'tests', 'tools') for one in (ROOT / part).rglob('*.*'))]
+files = sorted({*files, *(str(one.relative_to(ROOT)) for one in local if '__pycache__' not in str(one))})
 found = []
 
 

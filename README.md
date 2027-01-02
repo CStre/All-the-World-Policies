@@ -2,6 +2,8 @@
 
 https://cstre.github.io/All-the-World-Policies/ shows the game and holds the pages that the App Store asks for: its change log, support, privacy, advice for parents, accessibility and copyright. It is a plain website without a framework and without a build step. The scripts make every page from the texts in `data/`.
 
+**Only the website itself is on GitHub.** This page, `CLAUDE.md`, `docs/`, `tests/` and `tools/` stay on the owner's Mac, and Git ignores them.
+
 **To change a text:** edit its file in `data/` and push to `main`. The website follows a minute or two later.
 
 | To … | Read |
