@@ -1,0 +1,63 @@
+[
+	{
+		"name": "dive",
+		"from": [1850, 900],
+		"to": [1712.1, 615.6],
+		"zoom": [0.4, 165],
+		"pictures": 240,
+		"names": true,
+		"home": "BRA",
+		"empires": {"BRA": ["ARG", "URY", "PRY", "BOL", "PER", "CHL", "ECU", "COL", "VEN", "GUY", "SUR", "PAN", "CRI"], "CAN": ["USA", "GRL", "MEX"], "FRA": ["ESP", "PRT", "ITA", "DEU", "BEL", "NLD", "CHE", "AUT", "GBR", "IRL"], "EGY": ["LBY", "TUN", "DZA", "MAR", "SDN", "TCD", "NER", "MLI", "MRT"], "ZAF": ["NAM", "BWA", "ZWE", "MOZ", "ZMB", "AGO", "LSO", "SWZ", "TZA", "MWI", "MDG"], "AUS": ["NZL", "PNG", "IDN", "MYS", "PHL"], "SWE": ["NOR", "FIN", "DNK", "ISL", "EST", "LVA", "LTU"], "KAZ": ["KGZ", "UZB", "TKM", "TJK", "MNG"], "IND": ["NPL", "BTN", "BGD", "LKA", "MMR", "THA"]},
+		"time": [[0, 0], [0.6, 0], [1, 0.21]],
+		"sky": [[0, 1], [0.5, 1], [0.75, 0.1]],
+		"stills": [0, 0.4, 1],
+		"phone": {}
+	},
+	{
+		"name": "istanbul",
+		"from": [1974.5, 715.5],
+		"to": [1977.6, 713.0],
+		"zoom": [50, 150],
+		"pictures": 120,
+		"time": [[0, 0.77], [1, 0.82]],
+		"clouds": [[0, 0.12]],
+		"phone": {"from": [1976.2, 715.2], "to": [1978.3, 713.1]},
+		"stills": [0, 1]
+	},
+	{
+		"name": "seasons",
+		"from": [947.6, 717.6],
+		"to": [948.9, 716.9],
+		"zoom": [85, 165],
+		"pictures": 180,
+		"season": [[0, 1], [0.1, 1], [0.35, 2], [0.5, 2], [0.72, 3]],
+		"time": [[0, 0], [0.3, 0.1], [0.6, 0.1], [1, 0.37]],
+		"shower": [[0, 0], [0.5, 0], [0.7, 0.8]],
+		"sky": [[0, 0], [0.5, 0], [0.7, 0.6]],
+		"stills": [0, 0.42, 0.68, 1],
+		"phone": {}
+	},
+	{
+		"name": "match",
+		"from": [1765, 660],
+		"to": [1752, 662],
+		"zoom": [2.8, 8],
+		"pictures": 90,
+		"names": true,
+		"interface": true,
+		"home": "FRA",
+		"click": "ITA",
+		"stills": [0, 1]
+	},
+	{
+		"name": "rio",
+		"from": [1256.5, 1381.6],
+		"to": [1255.0, 1380.6],
+		"zoom": [70, 144],
+		"pictures": 120,
+		"time": [[0, 0.17], [1, 0.21]],
+		"sky": [[0, 0]],
+		"stills": [0, 1],
+		"phone": {}
+	}
+]
