@@ -1,7 +1,7 @@
 // One page: its opening, then its sections. Each section has a look, see sections.js. Without one it is made of cards.
-import {element, paragraphs, picture, words, writeButton} from './element.js';
+import {element, paragraphs, words, writeButton} from './element.js';
 import {buildCard} from './card.js';
-import {LOOKS} from './sections.js';
+import {LOOKS, shown} from './sections.js';
 
 export const buildPage = page => element('article', {id: page.id}, page.cover ? cover(page) : opening(page), page.sections.map(section =>
 	section.look ? LOOKS[section.look](section) : element('section', {class: 'cards'},
@@ -11,5 +11,5 @@ export const buildPage = page => element('article', {id: page.id}, page.cover ? 
 
 const opening = page => element('div', {class: 'opening'}, element('div', {}, element('h1', {}, page.title), paragraphs(page.text), writeButton(page.button)));
 
-const cover = page => element('div', {class: 'scene cover'}, picture({...page.cover, now: true}),
-	element('div', {}, element('h1', {}, page.title), paragraphs(page.text)));
+const cover = page => element('div', {class: 'hold', style: '--screens:1.7'}, element('div', {class: 'scene cover'}, shown(page.cover, true),
+	element('div', {}, element('h1', {}, page.title), paragraphs(page.text))));

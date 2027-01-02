@@ -3,46 +3,34 @@
 	"title": "Take on the world.",
 	"text": "A strategy game for the Mac, on one living map of the Earth.",
 	"cover": {
-		"file": "istanbul.webp",
-		"alt": "Istanbul in the game, between two seas, with ships on the sunlit water"
+		"flight": {
+			"name": "istanbul",
+			"phone": true,
+			"alt": "Istanbul in the game, between two seas, with ships on the sunlit water"
+		}
 	},
 	"sections": [
 		{
-			"look": "zoom",
+			"look": "flight",
 			"title": "One living map.",
+			"screens": 5,
+			"flight": {
+				"name": "dive",
+				"phone": true,
+				"alt": "From the whole world with its empires down to Paris at sunset, in the game"
+			},
 			"stops": [
 				{
-					"text": "See the whole world at once.",
-					"image": {
-						"file": "world.webp",
-						"alt": "The map of the world in the game, with empires in their colors"
-					},
-					"toward": [
-						55,
-						24
-					]
+					"at": 0,
+					"text": "See the whole world at once."
 				},
 				{
-					"text": "Come closer. Every border is a decision.",
-					"image": {
-						"file": "europe.webp",
-						"alt": "Europe in the game, with the names of its countries"
-					},
-					"toward": [
-						21,
-						38
-					]
+					"at": 0.3,
+					"text": "Come closer. Every border is a decision."
 				},
 				{
-					"text": "Go all the way down to the streets of Paris.",
-					"image": {
-						"file": "paris.webp",
-						"alt": "Paris at sunset in the game, with the Eiffel Tower"
-					},
-					"toward": [
-						45,
-						50
-					]
+					"at": 0.8,
+					"text": "Go all the way down to the streets of Paris."
 				}
 			]
 		},
@@ -50,10 +38,6 @@
 			"look": "choice",
 			"title": "Conquer or convince.",
 			"text": "Lead any of more than 160 countries. The others remember what you do.",
-			"image": {
-				"file": "match.webp",
-				"alt": "A match in the game: France could attack Italy, and sees that it would win with a chance of 99%"
-			},
 			"cards": [
 				{
 					"title": "By force",
@@ -65,16 +49,39 @@
 					"text": "Win countries over, form alliances and make peace. They write to you, too.",
 					"color": "yellow"
 				}
-			]
+			],
+			"flight": {
+				"name": "match",
+				"alt": "A match in the game: France could attack Italy, and sees that it would win with a chance of 99%"
+			}
 		},
 		{
-			"look": "scene",
+			"look": "flight",
 			"title": "The seasons change. So does the map.",
-			"text": "Forests turn red, snow falls, and cities light up at night.",
-			"image": {
-				"file": "golden_gate.webp",
-				"alt": "San Francisco in the game, with the Golden Gate Bridge among autumn trees"
-			}
+			"screens": 4,
+			"flight": {
+				"name": "seasons",
+				"phone": true,
+				"alt": "New York in the game, from summer to a winter night"
+			},
+			"stops": [
+				{
+					"at": 0,
+					"text": "Every few rounds, a new season begins."
+				},
+				{
+					"at": 0.32,
+					"text": "Forests turn red."
+				},
+				{
+					"at": 0.64,
+					"text": "Snow falls."
+				},
+				{
+					"at": 0.9,
+					"text": "And cities light up at night."
+				}
+			]
 		},
 		{
 			"look": "facts",
@@ -101,8 +108,9 @@
 			"look": "scene",
 			"title": "Or build a world of your own.",
 			"text": "Decide who holds what and who is friends with whom, then play in it.",
-			"image": {
-				"file": "rio.webp",
+			"flight": {
+				"name": "rio",
+				"phone": true,
 				"alt": "Rio de Janeiro in the game at sunset"
 			}
 		},

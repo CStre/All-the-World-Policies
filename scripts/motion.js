@@ -1,6 +1,6 @@
-// What moves while someone scrolls. Nothing does for people who ask their computer for less motion.
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-if (!calm) document.documentElement.classList.add('moves');
+// What moves while someone scrolls. Nothing does on a calm page, see calm.js.
+import {calm} from './calm.js';
+import {isNear, showFlight} from './flights.js';
 
 /** Words and cards rise into place the first time they come into sight. */
 export const watchArrivals = () => {
@@ -20,20 +20,29 @@ export const watchArrivals = () => {
 
 const between = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
 
-/** The flight from the whole world down to a street: each picture grows toward a place in it, and the next one appears there. */
-const fly = zoom => {
-	const box = zoom.getBoundingClientRect();
-	if (box.bottom < 0 || box.top > innerHeight || !box.width) return;
-	const stops = [...zoom.querySelectorAll('figure')], last = stops.length - 1;
-	const at = between(-box.top, 0, box.height - innerHeight) * (last + 0.6);
-	stops.forEach((stop, i) => {
-		const [x, y] = stop.dataset.toward.split(' '), picture = stop.firstChild, words = stop.lastChild;
-		const seen = i === 0 ? 1 : between(at, i - 0.35, i - 0.05), left = i === last ? 1 : 1 - between(at, i + 0.55, i + 0.75);
-		picture.style.transformOrigin = `${x}% ${y}%`;
-		picture.style.transform = `scale(${1 + (i === last ? 0.12 * between(at, i - 0.35, i + 0.6) : 2.2 * between(at, i - 0.1, i + 1) ** 2)})`;
-		picture.style.opacity = seen;
-		words.style.opacity = Math.min(i === 0 ? 1 : between(at, i - 0.2, i), left);
+/** How far a flight is: one that holds the page goes on while it does, and any other one as long as it crosses the window. */
+const partOf = (film, box) => {
+	const hold = film.closest('.hold');
+	if (!hold) return between(-box.top, -innerHeight, box.height);
+	const {top, height} = hold.getBoundingClientRect();
+	return between(-top, 0, height - innerHeight);
+};
+
+/** Each text of a flight shows from its own moment until shortly before the next one. */
+const showWords = (hold, part) => {
+	const all = [...hold.querySelectorAll('[data-at]')], at = all.map(one => Number(one.dataset.at));
+	all.forEach((one, i) => {
+		const comes = i === 0 ? 1 : between(part, at[i] - 0.05, at[i]), goes = i === all.length - 1 ? 0 : between(part, at[i + 1] - 0.1, at[i + 1] - 0.05);
+		one.style.opacity = Math.min(comes, 1 - goes);
 	});
+};
+
+const fly = film => {
+	const box = film.getBoundingClientRect();
+	if (!isNear(box)) return;
+	const part = partOf(film, box);
+	showFlight(film, part);
+	if (film.closest('.hold')) showWords(film.closest('.hold'), part);
 };
 
 let waiting = false;
@@ -43,7 +52,7 @@ export const moveScenes = () => {
 	waiting = true;
 	requestAnimationFrame(() => {
 		waiting = false;
-		document.querySelectorAll('.zoom').forEach(fly);
+		document.querySelectorAll('article.on .film').forEach(fly);
 		// Pictures drift a little slower than the page.
 		for (const photo of document.querySelectorAll('article.on .scene>img')) {
 			const box = photo.parentNode.getBoundingClientRect();
